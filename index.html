@@ -628,7 +628,7 @@
           <span>합계 금액</span>
           <span id="bagTotal">0원</span>
         </div>
-        <button class="order-btn" id="checkoutBtn" type="button">선택 상품 주문서 정리</button>
+        <button class="order-btn" id="checkoutBtn" type="button">주문서 정리 / 결제하기</button>
       </div>
     </div>
   </div>
@@ -1147,8 +1147,10 @@
       try {
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
+        const today = new Date();
+        const pad = n => String(n).padStart(2, '0');
         a.href = URL.createObjectURL(blob);
-        a.download = 'merveil-products-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.download = 'merveil-products-' + today.getFullYear() + pad(today.getMonth() + 1) + pad(today.getDate()) + '.json';
         document.body.appendChild(a);
         a.click();
         setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
@@ -1313,6 +1315,7 @@
         '<div class="rs-meta">' + esc(info.methodLabel) + ' · ' + fmt(order.amount) + ' · 배송비 무료</div>';
       coResultEl.classList.add('show');
       showToast('주문번호 ' + order.orderNo + ' 임시 저장');
+      coResultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
     renderStyledStrip();
