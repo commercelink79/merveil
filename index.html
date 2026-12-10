@@ -433,6 +433,114 @@
       letter-spacing: 0.2em;
       color: var(--muted);
     }
+
+    /* ===== ADMIN PANEL & CHECKOUT ===== */
+    .foot-admin {
+      display: inline-block;
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .foot-admin:hover { border-color: var(--ink); color: var(--ink); }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.5);
+      display: none;
+      z-index: 70;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-bg.bottom { align-items: flex-end; justify-content: center; }
+    @media (min-width: 600px) { .modal-bg.bottom { align-items: center; } }
+    .sheet {
+      width: min(480px, 100%);
+      max-height: 92vh;
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sheet-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sheet-head h3 { margin: 0; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.18em; }
+    .sheet-head .sheet-sub { display: block; margin-top: 4px; font-size: 10px; letter-spacing: 0.08em; color: var(--muted); }
+    .sheet-body { flex: 1; overflow-y: auto; padding: 18px 20px; }
+    .sheet-foot { padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--stone); }
+
+    .notice-line {
+      margin: 0 0 16px;
+      font-size: 10.5px;
+      line-height: 1.6;
+      color: var(--gold);
+      border-left: 2px solid var(--gold);
+      padding: 2px 0 2px 9px;
+    }
+    .field { margin-bottom: 12px; }
+    .field > label { display: block; font-size: 9.5px; letter-spacing: 0.16em; color: var(--muted); margin-bottom: 5px; }
+    .field input[type="text"], .field input[type="number"], .field input[type="tel"], .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 9px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      border-radius: 0;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .photo-box { display: flex; gap: 12px; align-items: center; }
+    .photo-thumb { width: 62px; height: 82px; border: 1px solid var(--line); background: var(--stone); object-fit: cover; display: block; }
+    .photo-note { font-size: 10px; line-height: 1.55; color: var(--muted); }
+    .photo-box input[type="file"] { font-size: 10.5px; max-width: 190px; }
+    .btn-ink {
+      width: 100%; padding: 12px; background: var(--ink); color: #ffffff; border: 0;
+      font-family: inherit; font-size: 11px; letter-spacing: 0.16em; cursor: pointer;
+    }
+    .btn-ink:disabled { background: #b9b4ab; cursor: default; }
+    .btn-line {
+      width: 100%; padding: 11px; background: #ffffff; color: var(--ink); border: 1px solid var(--ink);
+      font-family: inherit; font-size: 10.5px; letter-spacing: 0.14em; cursor: pointer;
+    }
+    .admin-list { margin-top: 18px; border-top: 1px solid var(--line); }
+    .admin-empty { font-size: 11.5px; color: var(--muted); text-align: center; padding: 18px 0 6px; }
+    .admin-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .admin-item img { width: 40px; height: 53px; object-fit: cover; background: var(--stone); border: 1px solid var(--line); }
+    .admin-item .meta { flex: 1; min-width: 0; }
+    .admin-item .nm { font-size: 12px; font-weight: 500; line-height: 1.35; }
+    .admin-item .dt { font-size: 10px; color: var(--muted); margin-top: 3px; }
+    .del-btn { flex: 0 0 auto; border: 1px solid var(--line); background: #ffffff; color: var(--muted); font-size: 10px; padding: 5px 8px; cursor: pointer; }
+    .del-btn[data-armed="1"] { border-color: var(--gold); color: var(--gold); }
+
+    .co-summary { border: 1px solid var(--line); background: var(--stone); padding: 12px 14px; margin-bottom: 18px; }
+    .co-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; line-height: 1.5; padding: 3px 0; }
+    .co-row.muted { color: var(--muted); }
+    .co-row.total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 9px; font-size: 14px; font-weight: 700; color: var(--ink); }
+    .pay-opts { display: grid; gap: 7px; }
+    .pay-opt { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); background: #ffffff; padding: 10px 12px; font-size: 12.5px; cursor: pointer; }
+    .pay-opt input { accent-color: #111111; margin: 0; }
+    .pay-opt:has(input:checked) { border-color: var(--ink); }
+    .agree { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; line-height: 1.5; margin: 14px 0 4px; cursor: pointer; }
+    .agree input { accent-color: #111111; margin-top: 1px; }
+    .order-result { display: none; border: 1px solid var(--ink); padding: 14px; text-align: center; margin-top: 16px; }
+    .order-result.show { display: block; }
+    .order-result .rs-eyebrow { font-size: 9px; letter-spacing: 0.24em; color: var(--gold); }
+    .order-result .rs-no { font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 0.06em; margin: 8px 0; }
+    .order-result .rs-msg { font-size: 11.5px; line-height: 1.7; color: var(--muted); }
+    .order-result .rs-meta { font-size: 11px; margin-top: 9px; color: var(--ink); }
   </style>
 </head>
 <body>
@@ -503,6 +611,8 @@
 
     <footer>
       MERVEIL · PARIS 1979 · ALL RIGHTS RESERVED
+      <br />
+      <button class="foot-admin" id="adminOpenBtn" type="button">상품 관리 (ADMIN)</button>
     </footer>
   </div>
 
@@ -524,8 +634,136 @@
   </div>
   <div class="toast" id="toast"></div>
 
+  <!-- 상품 등록 / 관리 (ADMIN) -->
+  <div class="modal-bg bottom" id="adminBg">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="sheet-head">
+        <div>
+          <h3 id="adminTitle">MERVEIL ADMIN</h3>
+          <span class="sheet-sub">상품 등록 · 관리</span>
+        </div>
+        <button class="close-btn" id="adminCloseBtn" type="button">닫기</button>
+      </div>
+      <div class="sheet-body">
+        <p class="notice-line">현재 기기에서 바로 등록·미리보기 되며, 전 고객 공개 반영용 JSON 내보내기도 지원합니다.</p>
+        <form id="adminForm">
+          <div class="field">
+            <label for="admCat">카테고리</label>
+            <select id="admCat">
+              <option value="outer">JACKET &amp; COAT</option>
+              <option value="dress">DRESS</option>
+              <option value="knit">KNIT &amp; TOP</option>
+              <option value="bottom">SKIRT &amp; PANTS</option>
+              <option value="acc">HAT &amp; SCARF</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="admName">상품명</label>
+            <input type="text" id="admName" placeholder="예: 캐시미어 벨티드 롱 코트" maxlength="60" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="admPrice">가격 (원)</label>
+              <input type="number" id="admPrice" placeholder="598000" min="0" step="1000" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="admBadge">뱃지</label>
+              <select id="admBadge">
+                <option value="">없음</option>
+                <option value="NEW">NEW</option>
+                <option value="BEST">BEST</option>
+                <option value="SIGNATURE">SIGNATURE</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="admSpec">소재 · 한줄 스펙</label>
+            <input type="text" id="admSpec" placeholder="캐시미어 80% · 아이보리" maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="admSizes">사이즈 옵션</label>
+            <input type="text" id="admSizes" value="S,M,L" placeholder="S,M,L 또는 FREE" />
+          </div>
+          <div class="field">
+            <label for="admPhoto">상품 사진 (휴대폰 앨범)</label>
+            <div class="photo-box">
+              <img class="photo-thumb" id="admThumb" alt="선택한 사진 미리보기" src="./cat-coat.png" />
+              <div>
+                <input type="file" id="admPhoto" accept="image/*" />
+                <div class="photo-note">가로 최대 800px·JPEG로 자동 압축 저장합니다.<br />선택하지 않으면 카테고리 기본 이미지가 쓰입니다.</div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-ink" type="submit">상품 등록하기</button>
+        </form>
+        <div class="admin-list" id="adminList"></div>
+        <div style="margin-top:16px;">
+          <button class="btn-line" id="adminExportBtn" type="button">등록 데이터 JSON 내보내기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 주문서 / 결제 준비 -->
+  <div class="modal-bg bottom" id="checkoutBg">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+      <div class="sheet-head">
+        <div>
+          <h3 id="coTitle">CHECKOUT</h3>
+          <span class="sheet-sub">주문서 작성 · 결제</span>
+        </div>
+        <button class="close-btn" id="coCloseBtn" type="button">닫기</button>
+      </div>
+      <div class="sheet-body">
+        <div class="co-summary" id="coSummary"></div>
+        <div class="field-row">
+          <div class="field">
+            <label for="coName">수령인 성함</label>
+            <input type="text" id="coName" placeholder="홍길동" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="coPhone">연락처</label>
+            <input type="tel" id="coPhone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="coAddr">배송지 주소</label>
+          <input type="text" id="coAddr" placeholder="도로명 주소" autocomplete="street-address" />
+        </div>
+        <div class="field">
+          <label for="coAddrDetail">상세주소</label>
+          <input type="text" id="coAddrDetail" placeholder="동·호수" />
+        </div>
+        <div class="field">
+          <label for="coMemo">배송 메모</label>
+          <input type="text" id="coMemo" placeholder="부재 시 문 앞에 놓아 주세요" maxlength="80" />
+        </div>
+        <div class="field">
+          <label>결제 수단</label>
+          <div class="pay-opts">
+            <label class="pay-opt"><input type="radio" name="coPayMethod" value="card" checked /><span>신용/체크카드</span></label>
+            <label class="pay-opt"><input type="radio" name="coPayMethod" value="transfer" /><span>계좌이체</span></label>
+            <label class="pay-opt"><input type="radio" name="coPayMethod" value="easy" /><span>카카오페이/네이버페이</span></label>
+          </div>
+        </div>
+        <label class="agree"><input type="checkbox" id="coAgree" /><span>구매 조건 확인 및 결제 진행 동의</span></label>
+        <div class="order-result" id="coResult"></div>
+      </div>
+      <div class="sheet-foot">
+        <div class="total-row"><span>최종 결제 금액</span><span id="coTotal">0원</span></div>
+        <button class="btn-ink" id="coPayBtn" type="button">결제하기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const PRODUCTS = [
+    /* PG 연동 설정 — 결제사 심사·가맹점 연동이 끝나면 ready를 true로 바꾸고
+       merchantId(포트원 storeId, 토스 clientKey)만 채우면 결제하기가 실제 결제창으로 이어집니다.
+       포트원: head에 <script src="https://cdn.portone.io/v2/browser-sdk.js"></script> 추가 후 storeId·channelKey 입력
+       토스: head에 <script src="https://js.tosspayments.com/v2/standard"></script> 추가 후 clientKey 입력 */
+    window.PG_CONFIG = { provider: 'portone_or_tosspayments', merchantId: '', ready: false };
+
+    const BASE_PRODUCTS = [
       // JACKET & COAT (10) - 69만~128만 원대 (외국인 모델 + 아우터 스튜디오)
       { id: 'MV-CT01', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '캐시미어 블렌드 더블브레스트 코트', price: 1088000, img: './model-coat.png', spec: '캐시미어 울 · 블랙', sizes: ['S', 'M', 'L'] },
       { id: 'MV-CT02', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '플랩 포켓 카라 숏 코트', price: 778000, img: './cat-coat.png', spec: '울 블렌드 · 아이보리', sizes: ['S', 'M'] },
@@ -587,6 +825,34 @@
       { id: 'MV-AC10', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '코튼 트윌 1979 볼캡', price: 250000, img: './cat-acc.png', spec: '고밀도 코튼 · 블랙', sizes: ['FREE'] }
     ];
 
+    const CAT_META = {
+      outer:  { label: 'JACKET & COAT', fallback: './cat-coat.png' },
+      dress:  { label: 'DRESS', fallback: './cat-dress.png' },
+      knit:   { label: 'KNIT & TOP', fallback: './cat-knit.png' },
+      bottom: { label: 'SKIRT & PANTS', fallback: './cat-bottom.png' },
+      acc:    { label: 'HAT & SCARF', fallback: './cat-acc.png' }
+    };
+    const STORE = { products: 'merveil.customProducts.v1', orders: 'merveil.orders.v1' };
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function digits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+
+    function loadCustomProducts() {
+      try {
+        const raw = localStorage.getItem(STORE.products);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(p => p && p.id && p.name && p.cat) : [];
+      } catch (e) { return []; }
+    }
+    function saveCustomProducts(list) {
+      try { localStorage.setItem(STORE.products, JSON.stringify(list)); return true; }
+      catch (e) { showToast('저장 공간이 부족합니다. 상품 수를 줄이거나 이전 상품을 삭제해 주세요.'); return false; }
+    }
+    let customProducts = loadCustomProducts();
+    let PRODUCTS = customProducts.concat(BASE_PRODUCTS);
+
     const state = { cat: 'all', selectedSizes: {}, wishes: new Set(), bag: [] };
     const grid = document.getElementById('productGrid');
     const look01Strip = document.getElementById('look01Strip');
@@ -618,27 +884,39 @@
       `).join('');
     }
 
+    function syncFilterCounts() {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        const cat = b.dataset.cat;
+        const n = cat === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === cat).length;
+        b.textContent = (cat === 'all' ? 'ALL' : CAT_META[cat].label) + ' (' + n + ')';
+      });
+      const link = document.querySelector('.mast-nav a[href="#collection"]');
+      if (link) link.textContent = 'Collection (' + PRODUCTS.length + ')';
+    }
+
     function renderProducts() {
+      syncFilterCounts();
       const list = state.cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === state.cat);
       resultMeta.textContent = `${list.length} ITEMS`;
       grid.innerHTML = list.map(p => {
-        const curSize = state.selectedSizes[p.id] || p.sizes[0];
+        const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['FREE'];
+        const curSize = state.selectedSizes[p.id] || sizes[0];
         const wished = state.wishes.has(p.id);
         return `
           <article class="card">
             <div class="card-img">
-              <img src="${p.img}" alt="${p.name}" />
-              <button type="button" class="wish-float ${wished ? 'saved' : ''}" data-wish="${p.id}">${wished ? '♥' : '♡'}</button>
+              <img src="${esc(p.img)}" alt="${esc(p.name)}" />
+              <button type="button" class="wish-float ${wished ? 'saved' : ''}" data-wish="${esc(p.id)}">${wished ? '♥' : '♡'}</button>
             </div>
             <div class="card-body">
-              <div class="card-brand-row"><span>MERVEIL</span><span>${p.id}</span></div>
-              <h3 class="card-title">${p.name}</h3>
+              <div class="card-brand-row"><span>MERVEIL</span><span>${esc(p.id)}</span></div>
+              <h3 class="card-title">${esc(p.name)}</h3>
               <div class="card-price">${fmt(p.price)}</div>
-              ${p.badge ? `<div class="tag-row"><span class="tag-pill hot">${p.badge}</span><span class="tag-pill">${p.spec.split('·')[0].trim()}</span></div>` : ''}
+              ${p.badge ? `<div class="tag-row"><span class="tag-pill hot">${esc(p.badge)}</span><span class="tag-pill">${esc(String(p.spec || '').split('·')[0].trim())}</span></div>` : ''}
               <div class="size-row">
-                ${p.sizes.map(s => `<button type="button" class="size-chip ${s === curSize ? 'selected' : ''}" data-size="${s}" data-id="${p.id}">${s}</button>`).join('')}
+                ${sizes.map(s => `<button type="button" class="size-chip ${s === curSize ? 'selected' : ''}" data-size="${esc(s)}" data-id="${esc(p.id)}">${esc(s)}</button>`).join('')}
               </div>
-              <button type="button" class="add-btn" data-add="${p.id}">장바구니 담기</button>
+              <button type="button" class="add-btn" data-add="${esc(p.id)}">장바구니 담기</button>
             </div>
           </article>
         `;
@@ -666,8 +944,8 @@
         return `
           <div class="bag-item">
             <div>
-              <div style="font-size:13px;font-weight:600;">${item.name}</div>
-              <div style="font-size:11.5px;color:#76726c;">옵션: ${item.size} · ${fmt(item.price)}</div>
+              <div style="font-size:13px;font-weight:600;">${esc(item.name)}</div>
+              <div style="font-size:11.5px;color:#76726c;">옵션: ${esc(item.size)} · ${fmt(item.price)}</div>
             </div>
             <div class="qty-box">
               <button class="qty-btn" type="button" data-qty="${idx}" data-delta="-1">-</button>
@@ -725,14 +1003,322 @@
     document.getElementById('openBagBtn').addEventListener('click', () => drawer.classList.add('open'));
     document.getElementById('closeBagBtn').addEventListener('click', () => drawer.classList.remove('open'));
     drawer.addEventListener('click', e => { if (e.target === drawer) drawer.classList.remove('open'); });
-    document.getElementById('checkoutBtn').addEventListener('click', () => {
+    /* ===== ADMIN : 상품 등록 / 삭제 / JSON 내보내기 ===== */
+    const adminBg = document.getElementById('adminBg');
+    const adminListEl = document.getElementById('adminList');
+    let pendingPhoto = '';
+
+    function refreshAdminThumb() {
+      const cat = document.getElementById('admCat').value;
+      document.getElementById('admThumb').src = pendingPhoto || CAT_META[cat].fallback;
+    }
+
+    function renderAdminList() {
+      if (!customProducts.length) {
+        adminListEl.innerHTML = '<p class="admin-empty">아직 등록한 상품이 없습니다. 위에서 첫 상품을 등록해 보세요.</p>';
+        return;
+      }
+      adminListEl.innerHTML = customProducts.map(p => `
+        <div class="admin-item">
+          <img src="${esc(p.img)}" alt="" />
+          <div class="meta">
+            <div class="nm">${esc(p.name)}</div>
+            <div class="dt">${esc(p.catLabel)} · ${fmt(p.price)} · ${esc((p.sizes || []).join(' / '))}</div>
+          </div>
+          <button class="del-btn" type="button" data-del="${esc(p.id)}">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    function openAdmin() {
+      renderAdminList();
+      refreshAdminThumb();
+      adminBg.classList.add('open');
+    }
+
+    document.getElementById('adminOpenBtn').addEventListener('click', openAdmin);
+    document.getElementById('adminCloseBtn').addEventListener('click', () => adminBg.classList.remove('open'));
+    adminBg.addEventListener('click', e => { if (e.target === adminBg) adminBg.classList.remove('open'); });
+    document.getElementById('admCat').addEventListener('change', refreshAdminThumb);
+
+    document.getElementById('admPhoto').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { pendingPhoto = ''; refreshAdminThumb(); return; }
+      if (!/^image\//.test(file.type)) { showToast('이미지 파일만 등록할 수 있습니다.'); e.target.value = ''; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 800;
+          const srcW = img.naturalWidth || img.width || maxW;
+          const srcH = img.naturalHeight || img.height || maxW;
+          const scale = Math.min(1, maxW / srcW);
+          const w = Math.max(1, Math.round(srcW * scale));
+          const h = Math.max(1, Math.round(srcH * scale));
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#f5f3ef';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let q = 0.72;
+          pendingPhoto = cv.toDataURL('image/jpeg', q);
+          while (pendingPhoto.length > 420000 && q > 0.36) {
+            q = Math.round((q - 0.1) * 100) / 100;
+            pendingPhoto = cv.toDataURL('image/jpeg', q);
+          }
+          refreshAdminThumb();
+          showToast('사진 준비 완료 (' + w + '×' + h + 'px · JPEG)');
+        };
+        img.onerror = () => { pendingPhoto = ''; refreshAdminThumb(); showToast('사진을 읽지 못했습니다. 다른 사진을 선택해 주세요.'); };
+        img.src = String(reader.result);
+      };
+      reader.onerror = () => showToast('사진을 읽지 못했습니다.');
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('adminForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('admName').value.trim();
+      const price = parseInt(document.getElementById('admPrice').value, 10);
+      const cat = document.getElementById('admCat').value;
+      if (!name) return showToast('상품명을 입력해 주세요.');
+      if (!Number.isFinite(price) || price <= 0) return showToast('가격을 원 단위로 입력해 주세요.');
+      const sizes = document.getElementById('admSizes').value.split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+      const product = {
+        id: 'MV-NEW-' + Date.now().toString(36).toUpperCase(),
+        cat: cat,
+        catLabel: CAT_META[cat].label,
+        badge: document.getElementById('admBadge').value,
+        name: name,
+        price: price,
+        img: pendingPhoto || CAT_META[cat].fallback,
+        spec: document.getElementById('admSpec').value.trim() || '소재 정보 없음',
+        sizes: sizes.length ? sizes : ['FREE'],
+        custom: true,
+        createdAt: new Date().toISOString()
+      };
+      const next = [product].concat(customProducts);
+      if (!saveCustomProducts(next)) return;
+      customProducts = next;
+      PRODUCTS = customProducts.concat(BASE_PRODUCTS);
+      state.selectedSizes[product.id] = product.sizes[0];
+      renderProducts();
+      renderAdminList();
+      document.getElementById('adminForm').reset();
+      pendingPhoto = '';
+      refreshAdminThumb();
+      adminBg.classList.remove('open');
+      showToast('등록 완료 — 목록 맨 앞에 추가했습니다.');
+      const sec = document.getElementById('collection');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    adminListEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-del]');
+      if (!btn) return;
+      if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        btn.textContent = '한 번 더';
+        setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = '0'; btn.textContent = '삭제'; } }, 2600);
+        return;
+      }
+      const id = btn.dataset.del;
+      const next = customProducts.filter(p => p.id !== id);
+      if (!saveCustomProducts(next)) return;
+      customProducts = next;
+      PRODUCTS = customProducts.concat(BASE_PRODUCTS);
+      state.bag = state.bag.filter(i => i.id !== id);
+      renderProducts();
+      renderBag();
+      renderAdminList();
+      showToast('상품을 삭제했습니다.');
+    });
+
+    document.getElementById('adminExportBtn').addEventListener('click', () => {
+      const payload = {
+        brand: 'MERVEIL',
+        site: 'https://merveil.kr/',
+        exportedAt: new Date().toISOString(),
+        note: 'ADMIN에서 등록한 상품 데이터입니다. 이 JSON을 그대로 넘기면 전 고객 공개 목록에 반영할 수 있습니다.',
+        count: customProducts.length,
+        products: customProducts
+      };
+      try {
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'merveil-products-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+        showToast('JSON 내보내기 완료 (' + customProducts.length + '개)');
+      } catch (err) {
+        showToast('내보내기에 실패했습니다. 브라우저 다운로드를 확인해 주세요.');
+      }
+    });
+
+    /* ===== CHECKOUT : 주문서 / 결제 준비 ===== */
+    const checkoutBg = document.getElementById('checkoutBg');
+    const coSummaryEl = document.getElementById('coSummary');
+    const coTotalEl = document.getElementById('coTotal');
+    const coResultEl = document.getElementById('coResult');
+    const coPayBtn = document.getElementById('coPayBtn');
+    const coSheetBody = checkoutBg.querySelector('.sheet-body');
+    let lastOrder = null;
+
+    function cartAmount() { return state.bag.reduce((sum, i) => sum + i.price * i.qty, 0); }
+
+    function renderCheckoutSummary() {
+      const rows = state.bag.map(i =>
+        `<div class="co-row muted"><span>${esc(i.name)} · ${esc(i.size)} × ${i.qty}</span><span>${fmt(i.price * i.qty)}</span></div>`
+      ).join('');
+      const total = cartAmount();
+      coSummaryEl.innerHTML = rows +
+        '<div class="co-row muted"><span>배송비</span><span>무료</span></div>' +
+        '<div class="co-row total"><span>최종 결제 금액</span><span>' + fmt(total) + '</span></div>';
+      coTotalEl.textContent = fmt(total);
+    }
+
+    function openCheckout() {
       if (!state.bag.length) return showToast('먼저 상품을 담아 주세요.');
-      showToast('주문서 예시가 준비되었습니다. 결제 연동 시 바로 이어집니다.');
+      lastOrder = null;
+      coResultEl.classList.remove('show');
+      coResultEl.innerHTML = '';
+      coPayBtn.disabled = false;
+      coPayBtn.textContent = '결제하기';
+      renderCheckoutSummary();
+      drawer.classList.remove('open');
+      checkoutBg.classList.add('open');
+      coSheetBody.scrollTop = 0;
+    }
+
+    function closeCheckout() { checkoutBg.classList.remove('open'); }
+
+    document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
+    document.getElementById('coCloseBtn').addEventListener('click', closeCheckout);
+    checkoutBg.addEventListener('click', e => { if (e.target === checkoutBg) closeCheckout(); });
+
+    document.getElementById('coPhone').addEventListener('input', e => {
+      const d = digits(e.target.value).slice(0, 11);
+      let out = d;
+      if (d.length > 7) out = d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+      else if (d.length > 3) out = d.slice(0, 3) + '-' + d.slice(3);
+      e.target.value = out;
+    });
+
+    function checkoutPayload() {
+      const name = document.getElementById('coName').value.trim();
+      const phone = digits(document.getElementById('coPhone').value);
+      const address = document.getElementById('coAddr').value.trim();
+      const agree = document.getElementById('coAgree').checked;
+      if (!name) { showToast('수령인 성함을 입력해 주세요.'); return null; }
+      if (!/^01[016789][0-9]{7,8}$/.test(phone)) { showToast('연락처를 010-0000-0000 형식으로 입력해 주세요.'); return null; }
+      if (address.length < 5) { showToast('배송지 주소를 입력해 주세요.'); return null; }
+      if (!agree) { showToast('구매 조건 확인 및 결제 진행에 동의해 주세요.'); return null; }
+      const methodEl = document.querySelector('input[name="coPayMethod"]:checked');
+      const method = methodEl ? methodEl.value : 'card';
+      return {
+        name: name,
+        phone: phone.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3'),
+        address: address,
+        addressDetail: document.getElementById('coAddrDetail').value.trim(),
+        memo: document.getElementById('coMemo').value.trim(),
+        method: method,
+        methodLabel: { card: '신용/체크카드', transfer: '계좌이체', easy: '카카오페이/네이버페이' }[method]
+      };
+    }
+
+    function makeOrderNo(prefix) {
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      return prefix + '-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function saveOrder(order) {
+      try {
+        const raw = localStorage.getItem(STORE.orders);
+        const list = raw ? JSON.parse(raw) : [];
+        const arr = Array.isArray(list) ? list : [];
+        arr.unshift(order);
+        localStorage.setItem(STORE.orders, JSON.stringify(arr.slice(0, 30)));
+      } catch (e) { /* 저장에 실패해도 주문번호는 화면에 남긴다 */ }
+    }
+
+    function launchPG(order) {
+      const cfg = window.PG_CONFIG || {};
+      const storeId = cfg.storeId || cfg.merchantId;
+      const orderName = order.items.map(i => i.name).join(', ').slice(0, 90);
+      if (window.PortOne && typeof window.PortOne.requestPayment === 'function' && storeId) {
+        window.PortOne.requestPayment({
+          storeId: storeId,
+          channelKey: cfg.channelKey,
+          paymentId: order.orderNo,
+          orderName: orderName,
+          totalAmount: order.amount,
+          currency: 'CURRENCY_KRW',
+          payMethod: order.method === 'transfer' ? 'TRANSFER' : (order.method === 'easy' ? 'EASY_PAY' : 'CARD'),
+          customer: { fullName: order.name, phoneNumber: order.phone }
+        }).then(res => {
+          if (res && res.code) showToast('결제가 완료되지 않았습니다: ' + (res.message || res.code));
+          else showToast('결제창 응답을 확인해 주세요.');
+        }).catch(() => showToast('결제창을 여는 중 문제가 발생했습니다.'));
+        return;
+      }
+      if (window.TossPayments && cfg.clientKey) {
+        const toss = window.TossPayments(cfg.clientKey);
+        toss.requestPayment(order.method === 'card' ? '카드' : (order.method === 'transfer' ? '계좌이체' : '카카오페이'), {
+          amount: order.amount,
+          orderId: order.orderNo,
+          orderName: orderName,
+          customerName: order.name,
+          successUrl: location.origin + location.pathname + '?paid=1',
+          failUrl: location.origin + location.pathname + '?paid=0'
+        }).catch(() => showToast('결제창을 여는 중 문제가 발생했습니다.'));
+        return;
+      }
+      showToast('PG 결제 모듈 연동 전입니다. 주문번호 ' + order.orderNo);
+    }
+
+    coPayBtn.addEventListener('click', () => {
+      if (lastOrder) return showToast('이미 접수된 주문입니다: ' + lastOrder.orderNo);
+      const info = checkoutPayload();
+      if (!info) return;
+      const order = {
+        orderNo: makeOrderNo('MV'),
+        orderedAt: new Date().toISOString(),
+        brand: 'MERVEIL',
+        items: state.bag.map(i => ({ id: i.id, name: i.name, size: i.size, price: i.price, qty: i.qty })),
+        amount: cartAmount(),
+        shippingFee: 0,
+        name: info.name,
+        phone: info.phone,
+        address: info.address,
+        addressDetail: info.addressDetail,
+        memo: info.memo,
+        method: info.method,
+        methodLabel: info.methodLabel,
+        status: 'PG_PENDING',
+        pg: { provider: window.PG_CONFIG.provider, merchantId: window.PG_CONFIG.merchantId, ready: !!window.PG_CONFIG.ready }
+      };
+      saveOrder(order);
+      lastOrder = order;
+      if (window.PG_CONFIG.ready === true) { launchPG(order); return; }
+      coPayBtn.disabled = true;
+      coPayBtn.textContent = 'PG 연동 대기 중';
+      coResultEl.innerHTML =
+        '<div class="rs-eyebrow">ORDER RESERVED</div>' +
+        '<div class="rs-no">' + esc(order.orderNo) + '</div>' +
+        '<div class="rs-msg">현재 결제사(PG) 심사·가맹점 연동 대기 중입니다.<br />주문 내역이 임시 저장되었습니다.</div>' +
+        '<div class="rs-meta">' + esc(info.methodLabel) + ' · ' + fmt(order.amount) + ' · 배송비 무료</div>';
+      coResultEl.classList.add('show');
+      showToast('주문번호 ' + order.orderNo + ' 임시 저장');
     });
 
     renderStyledStrip();
     renderProducts();
     renderBag();
+    if (new URLSearchParams(location.search).get('admin') === '1') setTimeout(openAdmin, 200);
   </script>
 </body>
 </html>
