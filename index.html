@@ -759,8 +759,8 @@
   <script>
     /* PG 연동 설정 — 결제사 심사·가맹점 연동이 끝나면 ready를 true로 바꾸고
        merchantId(포트원 storeId, 토스 clientKey)만 채우면 결제하기가 실제 결제창으로 이어집니다.
-       포트원: head에 <script src="https://cdn.portone.io/v2/browser-sdk.js"></script> 추가 후 storeId·channelKey 입력
-       토스: head에 <script src="https://js.tosspayments.com/v2/standard"></script> 추가 후 clientKey 입력 */
+       포트원: head에 https://cdn.portone.io/v2/browser-sdk.js 스크립트를 넣고 storeId·channelKey 입력
+       토스: head에 https://js.tosspayments.com/v2/standard 스크립트를 넣고 clientKey 입력 */
     window.PG_CONFIG = { provider: 'portone_or_tosspayments', merchantId: '', ready: false };
 
     const BASE_PRODUCTS = [
