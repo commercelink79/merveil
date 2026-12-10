@@ -1120,7 +1120,7 @@
       if (btn.dataset.armed !== '1') {
         btn.dataset.armed = '1';
         btn.textContent = '한 번 더';
-        setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = '0'; btn.textContent = '삭제'; } }, 2600);
+        setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = '0'; btn.textContent = '삭제'; } }, 6000);
         return;
       }
       const id = btn.dataset.del;
