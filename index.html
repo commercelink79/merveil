@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MERVEIL · PARIS 1979</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --stone: #f5f3ef;
+      --ink: #111111;
+      --muted: #76726c;
+      --line: #e6e2da;
+      --gold: #9a8356;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky Minimalist Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 20px 14px;
+    }
+    .head-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .brand-center { text-align: center; }
+    .brand {
+      font-family: 'Cinzel', 'Bodoni Moda', 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 5.5vw, 38px);
+      letter-spacing: 0.28em;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1;
+      text-indent: 0.28em;
+    }
+    .sub-origin {
+      margin-top: 5px;
+      font-size: 8.5px;
+      letter-spacing: 0.42em;
+      color: var(--muted);
+    }
+    .bag-trigger {
+      justify-self: end;
+      background: none;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 7px 12px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+    .mast-nav {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 12px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .mast-nav a { color: var(--ink); text-decoration: none; }
+
+    /* Full-bleed Editorial Campaign Hero */
+    .campaign-hero {
+      position: relative;
+      background: var(--stone);
+      border-bottom: 1px solid var(--line);
+    }
+    .campaign-hero img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+    .campaign-caption {
+      padding: 28px 20px 32px;
+      text-align: center;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .campaign-caption .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .campaign-caption h2 {
+      font-family: 'Cormorant Garamond', 'Hahmlet', serif;
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 500;
+      margin: 10px 0 10px;
+      line-height: 1.3;
+    }
+    .campaign-caption p {
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* Lookbook Styling Sections (Editorial Photo + Styled Items Strip) */
+    .lookbook-sec {
+      padding: 36px 20px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .sec-title-row h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      margin: 0;
+    }
+    .sec-title-row span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .look-block {
+      margin-bottom: 34px;
+    }
+    .look-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: center;
+      background: var(--stone);
+      padding: 16px;
+    }
+    @media (max-width: 680px) {
+      .look-feature { grid-template-columns: 1fr; padding: 12px; }
+    }
+    .look-feature img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+    .look-feature-copy .no {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+    }
+    .look-feature-copy h4 {
+      font-family: 'Cormorant Garamond', 'Hahmlet', serif;
+      font-size: 22px;
+      margin: 8px 0;
+      font-weight: 500;
+    }
+    .look-feature-copy p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .styled-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .styled-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .mini-prod {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mini-prod img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: var(--stone);
+    }
+    .mini-prod .m-brand { font-size: 9.5px; letter-spacing: 0.16em; color: var(--muted); margin-top: 4px; }
+    .mini-prod .m-name { font-size: 12.5px; font-weight: 500; line-height: 1.35; }
+    .mini-prod .m-price { font-size: 13px; font-weight: 600; margin-top: auto; }
+    .mini-prod button {
+      margin-top: 6px;
+      width: 100%;
+      padding: 7px;
+      background: var(--ink);
+      color: #ffffff;
+      border: 0;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+
+    /* Full Catalog Grid (3:4 Portrait Boutique Grid) */
+    .catalog-sec { padding: 38px 20px 10px; }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .result-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px 14px;
+    }
+    @media (max-width: 720px) {
+      .collection-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+    .card-img {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--stone);
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wish-float {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      cursor: pointer;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+    .wish-float.saved { color: var(--gold); border-color: var(--gold); }
+    .card-body {
+      padding: 10px 2px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .card-brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .card-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tag-row {
+      display: flex;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .tag-pill {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      padding: 2px 6px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .tag-pill.hot { border-color: var(--ink); color: var(--ink); }
+    .size-row {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .size-chip {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      padding: 3px 7px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .size-chip.selected {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .add-btn {
+      margin-top: 8px;
+      width: 100%;
+      background: var(--ink);
+      color: #ffffff;
+      border: 0;
+      padding: 9px 10px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+
+    /* Bag Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(400px, 100%);
+      background: #ffffff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--ink);
+    }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-head h3 { margin: 0; font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.18em; }
+    .close-btn { background: none; border: 1px solid var(--line); padding: 4px 10px; cursor: pointer; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 14px 20px; }
+    .bag-item {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 24px; height: 24px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+    .drawer-foot {
+      padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: var(--stone);
+    }
+    .total-row { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 12px; }
+    .order-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--ink);
+      color: #ffffff;
+      border: 0;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 18px;
+      font-size: 12px;
+      display: none;
+      z-index: 80;
+    }
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--line);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="head-top">
+        <div></div>
+        <div class="brand-center">
+          <h1 class="brand">MERVEIL</h1>
+          <div class="sub-origin">PARIS · 1979</div>
+        </div>
+        <button class="bag-trigger" id="openBagBtn" type="button">BAG (<span id="bagCount">0</span>)</button>
+      </div>
+      <nav class="mast-nav">
+        <a href="#lookbook">Editorial</a>
+        <a href="#collection">Collection (50)</a>
+      </nav>
+    </header>
+
+    <section class="campaign-hero">
+      <img src="./hero.png" alt="MERVEIL Paris 1979 Editorial" />
+      <div class="campaign-caption">
+        <div class="eyebrow">2026 Winter Couture Edit · Paris</div>
+        <h2>정제된 파리지엔 실루엣,<br />시간을 건너는 블랙 &amp; 아이보리</h2>
+        <p>
+          1979년 파리 마레 지구의 아틀리에에서 출발한 메르벨의 시즌 기획전.
+          트위드 자켓과 캐시미어 코트, 실크 드레스가 만들어내는 우아한 착장 룩을 만나보세요.
+        </p>
+      </div>
+    </section>
+
+    <section class="lookbook-sec" id="lookbook">
+      <div class="sec-title-row">
+        <h3>STYLED LOOKBOOK</h3>
+        <span>화보 속 착장 바로 담기</span>
+      </div>
+
+      <div class="look-block">
+        <div class="look-feature">
+          <img src="./look.png" alt="Merveil Look 01" />
+          <div class="look-feature-copy">
+            <div class="no">LOOK 01 · MARAIS CLASSIC</div>
+            <h4>브레이드 트위드 &amp; 실크 타이 레이어드</h4>
+            <p>칼라리스 트위드 자켓 안에 실크 보우 블라우스와 플리츠 스커트를 매치해 클래식한 파리지엔 무드를 완성한 대표 착장입니다.</p>
+          </div>
+        </div>
+        <div class="styled-strip" id="look01Strip"></div>
+      </div>
+    </section>
+
+    <section class="catalog-sec" id="collection">
+      <div class="sec-title-row">
+        <h3>ALL COLLECTION</h3>
+        <span id="resultMeta">50 ITEMS</span>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-cat="all">ALL (50)</button>
+        <button class="filter-btn" data-cat="outer">JACKET &amp; COAT (10)</button>
+        <button class="filter-btn" data-cat="dress">DRESS (10)</button>
+        <button class="filter-btn" data-cat="knit">KNIT &amp; TOP (10)</button>
+        <button class="filter-btn" data-cat="bottom">SKIRT &amp; PANTS (10)</button>
+        <button class="filter-btn" data-cat="acc">HAT &amp; SCARF (10)</button>
+      </div>
+
+      <div class="collection-grid" id="productGrid"></div>
+    </section>
+
+    <footer>
+      MERVEIL · PARIS 1979 · ALL RIGHTS RESERVED
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>SHOPPING BAG</h3>
+        <button class="close-btn" id="closeBagBtn" type="button">닫기</button>
+      </div>
+      <div class="drawer-body" id="bagItems"></div>
+      <div class="drawer-foot">
+        <div class="total-row">
+          <span>합계 금액</span>
+          <span id="bagTotal">0원</span>
+        </div>
+        <button class="order-btn" id="checkoutBtn" type="button">선택 상품 주문서 정리</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      // JACKET & COAT (10) - 100~200만 원대
+      { id: 'MV-JK01', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '1979 브레이드 트위드 자켓', price: 1380000, img: './look.png', spec: '울 블렌드 트위드 · 블랙', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-CT02', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '마레 캐시미어 벨티드 코트', price: 1920000, img: './cat-coat.png', spec: '울 90% 캐시미어 10% · 블랙', sizes: ['S', 'M'] },
+      { id: 'MV-JK03', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '부클레 펄 버튼 크롭 자켓', price: 1290000, img: './look.png', spec: '프렌치 부클레 · 크림', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-CT04', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '생제르맹 더블 울 맥시 코트', price: 1850000, img: './cat-coat.png', spec: '버진 울 100% · 느와르', sizes: ['S', 'M'] },
+      { id: 'MV-PD05', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '퀼팅 벨티드 구스 다운 패딩', price: 1490000, img: './cat-coat.png', spec: '구스다운 90:10 · 블랙', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-JK06', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '노카라 블랙 실크 파이핑 자켓', price: 1180000, img: './hero.png', spec: '울 크레이프 · 블랙×아이보리', sizes: ['S', 'M'] },
+      { id: 'MV-CT07', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '알파카 숄 칼라 하프 코트', price: 1640000, img: './cat-coat.png', spec: '알파카 70% 울 30% · 오트밀', sizes: ['S', 'M'] },
+      { id: 'MV-PD08', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '트위드 트리밍 숏 다운 자켓', price: 1340000, img: './look.png', spec: '구스다운 90:10 · 아이보리', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-JK09', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '모노크롬 하운드투스 블레이저', price: 1260000, img: './hero.png', spec: '울 자카드 · 블랙&화이트', sizes: ['S', 'M'] },
+      { id: 'MV-CT10', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '1979 케이프 실루엣 울 코트', price: 1980000, img: './cat-coat.png', spec: '더블 페이스 캐시미어 · 블랙', sizes: ['FREE'] },
+
+      // DRESS (10) - 40~70만 원대
+      { id: 'MV-DR01', cat: 'dress', catLabel: 'DRESS', badge: 'BEST', name: '리틀 블랙 실크 플레어 드레스', price: 760000, img: './cat-dress.png', spec: '실크 혼방 · 블랙', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-DR02', cat: 'dress', catLabel: 'DRESS', badge: 'NEW', name: '아이보리 칼라 실크 블라우스 드레스', price: 680000, img: './cat-dress.png', spec: '코튼 실크 · 블랙×화이트', sizes: ['S', 'M'] },
+      { id: 'MV-DR03', cat: 'dress', catLabel: 'DRESS', badge: '', name: '트위드 슬리브리스 시프트 원피스', price: 640000, img: './hero.png', spec: '울 트위드 · 에크루', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-DR04', cat: 'dress', catLabel: 'DRESS', badge: 'NEW', name: '새틴 타이 넥 플리츠 원피스', price: 720000, img: './cat-dress.png', spec: '실크 새틴 · 딥 네이비', sizes: ['S', 'M'] },
+      { id: 'MV-DR05', cat: 'dress', catLabel: 'DRESS', badge: '', name: '메리노 울 리브 니트 원피스', price: 540000, img: './cat-dress.png', spec: '파인 메리노 울 · 블랙', sizes: ['FREE'] },
+      { id: 'MV-DR06', cat: 'dress', catLabel: 'DRESS', badge: '', name: '펄 버튼 랩 셔츠 드레스', price: 590000, img: './look.png', spec: '코튼 포플린 · 화이트', sizes: ['S', 'M'] },
+      { id: 'MV-DR07', cat: 'dress', catLabel: 'DRESS', badge: '', name: '벨벳 트리밍 A라인 미니 드레스', price: 690000, img: './cat-dress.png', spec: '울 크레이프 · 블랙', sizes: ['S', 'M'] },
+      { id: 'MV-DR08', cat: 'dress', catLabel: 'DRESS', badge: '', name: '쉬폰 슬리브 크레이프 미디 드레스', price: 740000, img: './hero.png', spec: '실크 쉬폰+울 · 블랙', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-DR09', cat: 'dress', catLabel: 'DRESS', badge: '', name: '마레 핀턱 코튼 롱 원피스', price: 480000, img: './cat-dress.png', spec: '코튼 100% · 아이보리', sizes: ['S', 'M'] },
+      { id: 'MV-DR10', cat: 'dress', catLabel: 'DRESS', badge: '', name: '바이컬러 니트 카라 튜닉 드레스', price: 520000, img: './cat-dress.png', spec: '비스코스 니트 · 블랙×화이트', sizes: ['FREE'] },
+
+      // KNIT & TOP (10) - 40~70만 원대
+      { id: 'MV-KN01', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW', name: '파리지엔 진주 버튼 가디건', price: 580000, img: './cat-knit.png', spec: '메리노 울 100% · 크림', sizes: ['FREE'] },
+      { id: 'MV-TP02', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'BEST', name: '실크 보우 타이 블라우스', price: 540000, img: './cat-knit.png', spec: '실크 100% · 아이보리', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-KN03', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '캐시미어 반팔 라운드 니트', price: 490000, img: './cat-knit.png', spec: '캐시미어 100% · 블랙', sizes: ['S', 'M'] },
+      { id: 'MV-TP04', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '오간자 커프스 화이트 셔츠', price: 460000, img: './cat-knit.png', spec: '코튼+오간자 · 화이트', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-KN05', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '파이핑 브이넥 니트 베스트', price: 440000, img: './cat-knit.png', spec: '메리노 울 · 아이보리×블랙', sizes: ['FREE'] },
+      { id: 'MV-TP06', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '1979 코튼 자수 시그니처 티셔츠', price: 410000, img: './cat-knit.png', spec: '수피마 코튼 · 화이트', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-KN07', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW', name: '터틀넥 파인 울 풀오버', price: 520000, img: './cat-knit.png', spec: '울 100% · 차콜 블랙', sizes: ['S', 'M'] },
+      { id: 'MV-TP08', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '핀턱 레이스 트리밍 블라우스', price: 590000, img: './cat-knit.png', spec: '실크 코튼 · 크림', sizes: ['S', 'M'] },
+      { id: 'MV-KN09', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '골드 버튼 스트라이프 니트 톱', price: 470000, img: './cat-knit.png', spec: '코튼 울 · 네이비×화이트', sizes: ['FREE'] },
+      { id: 'MV-KN10', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '캐시미어 롱 가디건 로브', price: 690000, img: './cat-knit.png', spec: '캐시미어 80% · 모카 블랙', sizes: ['FREE'] },
+
+      // SKIRT & PANTS (10) - 40~70만 원대
+      { id: 'MV-BT01', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'BEST', name: '하이웨이스트 플리츠 미디 스커트', price: 620000, img: './cat-bottom.png', spec: '울 크레이프 · 블랙', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-BT02', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'NEW', name: '트위드 H라인 펜슬 스커트', price: 560000, img: './cat-bottom.png', spec: '울 트위드 · 블랙', sizes: ['S', 'M'] },
+      { id: 'MV-BT03', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '파리지엔 와이드 투턱 울 팬츠', price: 580000, img: './cat-bottom.png', spec: '버진 울 · 느와르 블랙', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-BT04', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '새틴 바이어스 롱 슬립 스커트', price: 490000, img: './cat-bottom.png', spec: '실크 새틴 · 샴페인', sizes: ['S', 'M'] },
+      { id: 'MV-BT05', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '진주 포켓 크롭 스트레이트 팬츠', price: 520000, img: './cat-bottom.png', spec: '울 혼방 · 블랙', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-BT06', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '플레어 볼륨 타프타 스커트', price: 660000, img: './cat-bottom.png', spec: '실크 타프타 · 블랙', sizes: ['S', 'M'] },
+      { id: 'MV-BT07', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '하운드투스 울 미니스커트', price: 480000, img: './cat-bottom.png', spec: '울 100% · 블랙×화이트', sizes: ['S', 'M'] },
+      { id: 'MV-BT08', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '크림 캐시미어 니트 와이드 팬츠', price: 540000, img: './cat-bottom.png', spec: '캐시미어 울 · 아이보리', sizes: ['FREE'] },
+      { id: 'MV-BT09', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '턱시도 새틴 라인 슬랙스', price: 610000, img: './cat-bottom.png', spec: '울+실크 · 블랙', sizes: ['S', 'M', 'L'] },
+      { id: 'MV-BT10', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '버튼 프론트 A라인 울 스커트', price: 510000, img: './cat-bottom.png', spec: '더블 울 · 차콜', sizes: ['S', 'M'] },
+
+      // HAT & SCARF (10) - 20~30만 원대
+      { id: 'MV-AC01', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'BEST', name: '마레 실크 트윌 쁘띠 스카프', price: 240000, img: './cat-acc.png', spec: '실크 100% · 모노톤', sizes: ['FREE'] },
+      { id: 'MV-AC02', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'BEST', name: '파리지엔 울 펠트 베레', price: 290000, img: './cat-acc.png', spec: '메리노 펠트 · 블랙', sizes: ['FREE'] },
+      { id: 'MV-AC03', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '1979 모노그램 실크 롱 스카프', price: 320000, img: './cat-acc.png', spec: '실크 트윌 100% · 90cm', sizes: ['FREE'] },
+      { id: 'MV-AC04', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'NEW', name: '캐시미어 프린지 롱 머플러', price: 360000, img: './cat-acc.png', spec: '캐시미어 100% · 아이보리', sizes: ['FREE'] },
+      { id: 'MV-AC05', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '트위드 브레이드 버킷 햇', price: 340000, img: './cat-acc.png', spec: '울 트위드 · 블랙×화이트', sizes: ['FREE'] },
+      { id: 'MV-AC06', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '새틴 리본 스트로 페도라', price: 310000, img: './cat-acc.png', spec: '라피아+새틴 · 내추럴', sizes: ['FREE'] },
+      { id: 'MV-AC07', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '벨벳 플라워 실크 네커치프', price: 220000, img: './cat-acc.png', spec: '실크 조젯 · 블랙', sizes: ['FREE'] },
+      { id: 'MV-AC08', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '울 니트 립 비니 (펄 포인트)', price: 260000, img: './cat-acc.png', spec: '메리노 울 · 크림', sizes: ['FREE'] },
+      { id: 'MV-AC09', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '바이컬러 캐시미어 숄 랩', price: 380000, img: './cat-acc.png', spec: '캐시미어 100% · 투톤', sizes: ['FREE'] },
+      { id: 'MV-AC10', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '코튼 트윌 1979 볼캡', price: 250000, img: './cat-acc.png', spec: '고밀도 코튼 · 블랙', sizes: ['FREE'] }
+    ];
+
+    const state = { cat: 'all', selectedSizes: {}, wishes: new Set(), bag: [] };
+    const grid = document.getElementById('productGrid');
+    const look01Strip = document.getElementById('look01Strip');
+    const resultMeta = document.getElementById('resultMeta');
+    const bagCount = document.getElementById('bagCount');
+    const bagItemsEl = document.getElementById('bagItems');
+    const bagTotalEl = document.getElementById('bagTotal');
+    const drawer = document.getElementById('drawerBackdrop');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toastEl.style.display = 'none'; }, 1800);
+    }
+    function fmt(n) { return n.toLocaleString('ko-KR') + '원'; }
+
+    function renderStyledStrip() {
+      const picks = ['MV-JK01', 'MV-TP02', 'MV-BT01'].map(id => PRODUCTS.find(p => p.id === id));
+      look01Strip.innerHTML = picks.map(p => `
+        <div class="mini-prod">
+          <img src="${p.img}" alt="${p.name}" />
+          <div class="m-brand">MERVEIL</div>
+          <div class="m-name">${p.name}</div>
+          <div class="m-price">${fmt(p.price)}</div>
+          <button type="button" data-quick="${p.id}">장바구니 담기</button>
+        </div>
+      `).join('');
+    }
+
+    function renderProducts() {
+      const list = state.cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === state.cat);
+      resultMeta.textContent = `${list.length} ITEMS`;
+      grid.innerHTML = list.map(p => {
+        const curSize = state.selectedSizes[p.id] || p.sizes[0];
+        const wished = state.wishes.has(p.id);
+        return `
+          <article class="card">
+            <div class="card-img">
+              <img src="${p.img}" alt="${p.name}" />
+              <button type="button" class="wish-float ${wished ? 'saved' : ''}" data-wish="${p.id}">${wished ? '♥' : '♡'}</button>
+            </div>
+            <div class="card-body">
+              <div class="card-brand-row"><span>MERVEIL</span><span>${p.id}</span></div>
+              <h3 class="card-title">${p.name}</h3>
+              <div class="card-price">${fmt(p.price)}</div>
+              ${p.badge ? `<div class="tag-row"><span class="tag-pill hot">${p.badge}</span><span class="tag-pill">${p.spec.split('·')[0].trim()}</span></div>` : ''}
+              <div class="size-row">
+                ${p.sizes.map(s => `<button type="button" class="size-chip ${s === curSize ? 'selected' : ''}" data-size="${s}" data-id="${p.id}">${s}</button>`).join('')}
+              </div>
+              <button type="button" class="add-btn" data-add="${p.id}">장바구니 담기</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addToBag(p, size) {
+      const existing = state.bag.find(x => x.id === p.id && x.size === size);
+      if (existing) existing.qty += 1;
+      else state.bag.push({ id: p.id, name: p.name, price: p.price, size, qty: 1 });
+      renderBag();
+      showToast(`${p.name} (${size}) 담김`);
+    }
+
+    function renderBag() {
+      bagCount.textContent = state.bag.reduce((s, i) => s + i.qty, 0);
+      if (!state.bag.length) {
+        bagItemsEl.innerHTML = '<p style="color:#76726c;font-size:13px;text-align:center;padding:36px 0;">장바구니가 비어 있습니다.</p>';
+        bagTotalEl.textContent = '0원';
+        return;
+      }
+      let total = 0;
+      bagItemsEl.innerHTML = state.bag.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="bag-item">
+            <div>
+              <div style="font-size:13px;font-weight:600;">${item.name}</div>
+              <div style="font-size:11.5px;color:#76726c;">옵션: ${item.size} · ${fmt(item.price)}</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" type="button" data-qty="${idx}" data-delta="-1">-</button>
+              <span style="font-size:13px;min-width:16px;text-align:center;">${item.qty}</span>
+              <button class="qty-btn" type="button" data-qty="${idx}" data-delta="1">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      bagTotalEl.textContent = fmt(total);
+    }
+
+    document.getElementById('filterBar').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.cat = btn.dataset.cat;
+      renderProducts();
+    });
+
+    look01Strip.addEventListener('click', e => {
+      const q = e.target.closest('[data-quick]');
+      if (!q) return;
+      const p = PRODUCTS.find(x => x.id === q.dataset.quick);
+      addToBag(p, p.sizes[0]);
+    });
+
+    grid.addEventListener('click', e => {
+      const sizeBtn = e.target.closest('.size-chip');
+      if (sizeBtn) { state.selectedSizes[sizeBtn.dataset.id] = sizeBtn.dataset.size; renderProducts(); return; }
+      const wishBtn = e.target.closest('.wish-float');
+      if (wishBtn) {
+        const id = wishBtn.dataset.wish;
+        if (state.wishes.has(id)) state.wishes.delete(id); else state.wishes.add(id);
+        renderProducts();
+        return;
+      }
+      const addBtn = e.target.closest('.add-btn');
+      if (addBtn) {
+        const p = PRODUCTS.find(x => x.id === addBtn.dataset.add);
+        addToBag(p, state.selectedSizes[p.id] || p.sizes[0]);
+      }
+    });
+
+    bagItemsEl.addEventListener('click', e => {
+      const qBtn = e.target.closest('.qty-btn');
+      if (!qBtn) return;
+      const idx = Number(qBtn.dataset.qty);
+      state.bag[idx].qty += Number(qBtn.dataset.delta);
+      if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+      renderBag();
+    });
+
+    document.getElementById('openBagBtn').addEventListener('click', () => drawer.classList.add('open'));
+    document.getElementById('closeBagBtn').addEventListener('click', () => drawer.classList.remove('open'));
+    drawer.addEventListener('click', e => { if (e.target === drawer) drawer.classList.remove('open'); });
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (!state.bag.length) return showToast('먼저 상품을 담아 주세요.');
+      showToast('주문서 예시가 준비되었습니다. 결제 연동 시 바로 이어집니다.');
+    });
+
+    renderStyledStrip();
+    renderProducts();
+    renderBag();
+  </script>
+</body>
+</html>
