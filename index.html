@@ -488,6 +488,19 @@
       border-left: 2px solid var(--gold);
       padding: 2px 0 2px 9px;
     }
+    /* 관리자 전용 상태줄 (고객 화면에는 보이지 않음) */
+    .admin-stat {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      margin: 0 0 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .admin-stat .as-main { font-size: 12px; color: var(--ink); }
+    .admin-stat .as-main b { font-weight: 600; color: var(--gold); }
+    .admin-stat .as-sub { font-size: 10px; letter-spacing: 0.04em; color: var(--muted); }
     .field { margin-bottom: 12px; }
     .field > label { display: block; font-size: 9.5px; letter-spacing: 0.16em; color: var(--muted); margin-bottom: 5px; }
     .field input[type="text"], .field input[type="number"], .field input[type="tel"], .field select, .field textarea {
@@ -693,7 +706,7 @@
       </div>
       <nav class="mast-nav">
         <a href="#lookbook">Editorial</a>
-        <a href="#collection">Collection (51)</a>
+        <a href="#collection">Collection (20)</a>
       </nav>
     </header>
 
@@ -758,16 +771,16 @@
     <section class="catalog-sec" id="collection">
       <div class="sec-title-row">
         <h3>ALL COLLECTION</h3>
-        <span id="resultMeta">51 ITEMS</span>
+        <span id="resultMeta">20 ITEMS</span>
       </div>
 
       <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-cat="all">ALL (51)</button>
-        <button class="filter-btn" data-cat="outer">JACKET &amp; COAT (10)</button>
-        <button class="filter-btn" data-cat="dress">DRESS (10)</button>
-        <button class="filter-btn" data-cat="knit">KNIT &amp; TOP (11)</button>
-        <button class="filter-btn" data-cat="bottom">SKIRT &amp; PANTS (10)</button>
-        <button class="filter-btn" data-cat="acc">HAT &amp; SCARF (10)</button>
+        <button class="filter-btn active" data-cat="all">ALL (20)</button>
+        <button class="filter-btn" data-cat="outer">JACKET &amp; COAT (5)</button>
+        <button class="filter-btn" data-cat="dress">DRESS (4)</button>
+        <button class="filter-btn" data-cat="knit">KNIT &amp; TOP (4)</button>
+        <button class="filter-btn" data-cat="bottom">SKIRT &amp; PANTS (4)</button>
+        <button class="filter-btn" data-cat="acc">HAT &amp; SCARF (3)</button>
       </div>
 
       <div class="collection-grid" id="productGrid"></div>
@@ -809,6 +822,7 @@
         <button class="close-btn" id="adminCloseBtn" type="button">닫기</button>
       </div>
       <div class="sheet-body">
+        <div class="admin-stat" id="adminStats"></div>
         <p class="notice-line">현재 기기에서 바로 등록·미리보기 되며, 전 고객 공개 반영용 JSON 내보내기도 지원합니다.</p>
         <form id="adminForm">
           <div class="field">
@@ -946,32 +960,14 @@
     window.PG_CONFIG = { provider: 'portone_or_tosspayments', merchantId: '', ready: false };
 
     const BASE_PRODUCTS = [
-      // JACKET & COAT (10) - 69만~128만 원대 (외국인 모델 + 아우터 스튜디오)
-      { id: 'MV-CT01', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '캐시미어 블렌드 더블브레스트 코트', price: 1088000, img: './model-coat.png', spec: '캐시미어 울 · 블랙', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-CT02', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '플랩 포켓 카라 숏 코트', price: 778000, img: './cat-coat.png', spec: '울 블렌드 · 아이보리', sizes: ['S', 'M'] },
-      { id: 'MV-JK03', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '시어링 트리밍 무스탕 자켓', price: 698000, img: './look.png', spec: '에코 시어링 · 크림', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-CT04', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '스탠드 카라 싱글 스냅 하프 코트', price: 778000, img: './model-coat.png', spec: '버진 울 · 느와르', sizes: ['S', 'M'] },
-      { id: 'MV-JK05', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'SIGNATURE', name: '1979 브레이드 트위드 자켓', price: 1180000, img: './look.png', spec: '울 트위드 · 블랙', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-PD06', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '퀼팅 벨티드 구스 다운 패딩', price: 1090000, img: './cat-coat.png', spec: '구스다운 90:10 · 블랙', sizes: ['S', 'M'] },
-      { id: 'MV-CT07', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '알파카 숄 칼라 하프 코트', price: 890000, img: './model-coat.png', spec: '알파카 70% · 오트밀', sizes: ['S', 'M'] },
-      { id: 'MV-PD08', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '트위드 트리밍 숏 다운 자켓', price: 840000, img: './cat-coat.png', spec: '구스다운 90:10 · 아이보리', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-JK09', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '노카라 실크 파이핑 자켓', price: 790000, img: './hero.png', spec: '울 크레이프 · 블랙', sizes: ['S', 'M'] },
-      { id: 'MV-CT10', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '1979 케이프 실루엣 울 코트', price: 1280000, img: './model-coat.png', spec: '더블 페이스 캐시미어', sizes: ['FREE'] },
+      /* 상품 데이터 규칙
+         - isExample: true  → 브랜드 무드를 채워 두는 예시 상품. 실물 상품이 등록되면 자동으로 줄어듭니다.
+         - isExample: false → 실제 등록 상품. 이 개수(R)만큼 예시가 1개씩 빠집니다.
+         - ex: 예시 노출 우선순위(낮을수록 오래 남음).
+         - 화면 노출 = 실제 R개 + 예시 (20 - R)개 → 실제 상품이 20개가 되면 예시는 0개가 됩니다. */
 
-      // DRESS (10) - 48만~76만 원대
-      { id: 'MV-DR01', cat: 'dress', catLabel: 'DRESS', badge: 'BEST', name: '리틀 블랙 실크 플레어 드레스', price: 760000, img: './cat-dress.png', spec: '실크 혼방 · 블랙', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-DR02', cat: 'dress', catLabel: 'DRESS', badge: 'NEW', name: '아이보리 칼라 실크 블라우스 드레스', price: 680000, img: './cat-dress.png', spec: '코튼 실크 · 블랙', sizes: ['S', 'M'] },
-      { id: 'MV-DR03', cat: 'dress', catLabel: 'DRESS', badge: '', name: '트위드 슬리브리스 시프트 원피스', price: 640000, img: './model-skirt.png', spec: '울 트위드 · 에크루', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-DR04', cat: 'dress', catLabel: 'DRESS', badge: 'NEW', name: '새틴 타이 넥 플리츠 원피스', price: 720000, img: './cat-dress.png', spec: '실크 새틴 · 딥 네이비', sizes: ['S', 'M'] },
-      { id: 'MV-DR05', cat: 'dress', catLabel: 'DRESS', badge: '', name: '메리노 울 리브 니트 원피스', price: 540000, img: './cat-dress.png', spec: '파인 메리노 울 · 블랙', sizes: ['FREE'] },
-      { id: 'MV-DR06', cat: 'dress', catLabel: 'DRESS', badge: '', name: '펄 버튼 랩 셔츠 드레스', price: 590000, img: './look.png', spec: '코튼 포플린 · 화이트', sizes: ['S', 'M'] },
-      { id: 'MV-DR07', cat: 'dress', catLabel: 'DRESS', badge: '', name: '벨벳 트리밍 A라인 미니 드레스', price: 690000, img: './cat-dress.png', spec: '울 크레이프 · 블랙', sizes: ['S', 'M'] },
-      { id: 'MV-DR08', cat: 'dress', catLabel: 'DRESS', badge: '', name: '쉬폰 슬리브 크레이프 미디 드레스', price: 740000, img: './hero.png', spec: '실크 쉬폰+울 · 블랙', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-DR09', cat: 'dress', catLabel: 'DRESS', badge: '', name: '마레 핀턱 코튼 롱 원피스', price: 480000, img: './cat-dress.png', spec: '코튼 100% · 아이보리', sizes: ['S', 'M'] },
-      { id: 'MV-DR10', cat: 'dress', catLabel: 'DRESS', badge: '', name: '바이컬러 니트 카라 튜닉 드레스', price: 520000, img: './cat-dress.png', spec: '비스코스 니트 · 블랙', sizes: ['FREE'] },
-
-      // KNIT & TOP (11) - 41만~59만 원대 · NEW 마레 집업 니트
-      { id: 'MV-KN11', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW',
+      // 실제 등록 상품 (isExample: false) — 예시 차감의 기준이 되는 상품
+      { isExample: false, id: 'MV-KN11', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW',
         name: '마레 스트라이프 하이넥 집업 니트',
         nameEn: 'Marais Stripe High-Neck Zip-Up Knit',
         price: 99000,
@@ -984,40 +980,38 @@
           { key: 'ivory', name: '아이보리', swatch: '#e9e1d1', look: './marais-ivory-look.jpg', product: './marais-ivory-product.jpg' },
           { key: 'pink', name: '그레이 핑크', swatch: 'linear-gradient(135deg,#aab0b3 0 52%,#e7b6c3 52% 100%)', look: './marais-pink-look.jpg', product: './marais-pink-product.jpg' }
         ] },
-      { id: 'MV-KN01', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'BEST', name: '트리플 리본 라운드 울 니트', price: 458000, img: './model-skirt.png', spec: '파인 울 100% · 크림', sizes: ['FREE'] },
-      { id: 'MV-TP02', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW', name: '실크 보우 타이 블라우스', price: 498000, img: './cat-knit.png', spec: '실크 100% · 아이보리', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-KN03', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '파리지엔 진주 버튼 가디건', price: 548000, img: './cat-knit.png', spec: '메리노 울 · 크림', sizes: ['S', 'M'] },
-      { id: 'MV-TP04', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '오간자 커프스 화이트 셔츠', price: 460000, img: './cat-knit.png', spec: '코튼+오간자 · 화이트', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-KN05', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '파이핑 브이넥 니트 베스트', price: 438000, img: './cat-knit.png', spec: '메리노 울 · 아이보리', sizes: ['FREE'] },
-      { id: 'MV-TP06', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '1979 코튼 자수 시그니처 티셔츠', price: 410000, img: './cat-knit.png', spec: '수피마 코튼 · 화이트', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-KN07', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW', name: '터틀넥 파인 울 풀오버', price: 478000, img: './cat-knit.png', spec: '울 100% · 차콜 블랙', sizes: ['S', 'M'] },
-      { id: 'MV-TP08', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '핀턱 레이스 트리밍 블라우스', price: 558000, img: './cat-knit.png', spec: '실크 코튼 · 크림', sizes: ['S', 'M'] },
-      { id: 'MV-KN09', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '골드 버튼 스트라이프 니트 톱', price: 468000, img: './cat-knit.png', spec: '코튼 울 · 네이비', sizes: ['FREE'] },
-      { id: 'MV-KN10', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '캐시미어 롱 가디건 로브', price: 590000, img: './cat-knit.png', spec: '캐시미어 80% · 블랙', sizes: ['FREE'] },
 
-      // SKIRT & PANTS (10) - 41만~55만 원대
-      { id: 'MV-SK01', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'BEST', name: 'H라인 울 미디 스커트', price: 558000, img: './model-skirt.png', spec: '울 100% · 블랙', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-SK02', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'NEW', name: '립 포켓 H라인 스커트', price: 418000, img: './cat-bottom.png', spec: '울 블렌드 · 블랙', sizes: ['S', 'M'] },
-      { id: 'MV-SK03', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '볼륨 플레어 롱 스커트', price: 418000, img: './cat-bottom.png', spec: '실크 타프타 · 블랙', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-PT04', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'BEST', name: '모던 테일러드 울 슬랙스', price: 458000, img: './model-pants.png', spec: '버진 울 · 블랙', sizes: ['S', 'M'] },
-      { id: 'MV-PT05', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'NEW', name: '벨티드 투턱 앵클 팬츠', price: 488000, img: './model-pants.png', spec: '울 혼방 · 차콜', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-PT06', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '오버랩 와이드 슬랙스', price: 488000, img: './model-pants.png', spec: '울 개버딘 · 아이보리', sizes: ['S', 'M'] },
-      { id: 'MV-PT07', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '릴렉스드 골지 니트 슬랙스', price: 428000, img: './cat-bottom.png', spec: '메리노 울 · 크림', sizes: ['S', 'M'] },
-      { id: 'MV-SK08', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '하운드투스 울 미니스커트', price: 448000, img: './cat-bottom.png', spec: '울 100% · 블랙×화이트', sizes: ['FREE'] },
-      { id: 'MV-PT09', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '턱시도 새틴 라인 슬랙스', price: 518000, img: './model-pants.png', spec: '울+실크 · 블랙', sizes: ['S', 'M', 'L'] },
-      { id: 'MV-SK10', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '버튼 프론트 A라인 울 스커트', price: 478000, img: './cat-bottom.png', spec: '더블 울 · 차콜', sizes: ['S', 'M'] },
+      /* 예시 상품 (19개) — 실물 상품이 등록될 때마다 ex 번호가 큰 것부터 자동으로 빠집니다.
+         ex 번호는 카테고리를 번갈아 매겨, 예시가 줄어도 한 카테고리만 사라지지 않게 했습니다. */
 
-      // HAT & SCARF (10) - 20~30만 원대
-      { id: 'MV-AC01', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'BEST', name: '마레 실크 트윌 쁘띠 스카프', price: 240000, img: './cat-acc.png', spec: '실크 100% · 모노톤', sizes: ['FREE'] },
-      { id: 'MV-AC02', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'BEST', name: '파리지엔 울 펠트 베레', price: 290000, img: './cat-acc.png', spec: '메리노 펠트 · 블랙', sizes: ['FREE'] },
-      { id: 'MV-AC03', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '1979 모노그램 실크 롱 스카프', price: 320000, img: './cat-acc.png', spec: '실크 트윌 100% · 90cm', sizes: ['FREE'] },
-      { id: 'MV-AC04', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'NEW', name: '캐시미어 프린지 롱 머플러', price: 360000, img: './cat-acc.png', spec: '캐시미어 100% · 아이보리', sizes: ['FREE'] },
-      { id: 'MV-AC05', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '트위드 브레이드 버킷 햇', price: 340000, img: './cat-acc.png', spec: '울 트위드 · 블랙×화이트', sizes: ['FREE'] },
-      { id: 'MV-AC06', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '새틴 리본 스트로 페도라', price: 310000, img: './cat-acc.png', spec: '라피아+새틴 · 내추럴', sizes: ['FREE'] },
-      { id: 'MV-AC07', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '벨벳 플라워 실크 네커치프', price: 220000, img: './cat-acc.png', spec: '실크 조젯 · 블랙', sizes: ['FREE'] },
-      { id: 'MV-AC08', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '울 니트 립 비니 (펄 포인트)', price: 260000, img: './cat-acc.png', spec: '메리노 울 · 크림', sizes: ['FREE'] },
-      { id: 'MV-AC09', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '바이컬러 캐시미어 숄 랩', price: 380000, img: './cat-acc.png', spec: '캐시미어 100% · 투톤', sizes: ['FREE'] },
-      { id: 'MV-AC10', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '코튼 트윌 1979 볼캡', price: 250000, img: './cat-acc.png', spec: '고밀도 코튼 · 블랙', sizes: ['FREE'] }
+      // JACKET & COAT (5)
+      { isExample: true, ex: 1, id: 'MV-CT01', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '캐시미어 블렌드 더블브레스트 코트', price: 1088000, img: './model-coat.png', spec: '캐시미어 울 · 블랙', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 6, id: 'MV-CT02', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '플랩 포켓 카라 숏 코트', price: 778000, img: './cat-coat.png', spec: '울 블렌드 · 아이보리', sizes: ['S', 'M'] },
+      { isExample: true, ex: 11, id: 'MV-JK05', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'SIGNATURE', name: '1979 브레이드 트위드 자켓', price: 1180000, img: './look.png', spec: '울 트위드 · 블랙', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 16, id: 'MV-PD06', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '퀼팅 벨티드 구스 다운 패딩', price: 1090000, img: './cat-coat.png', spec: '구스다운 90:10 · 블랙', sizes: ['S', 'M'] },
+      { isExample: true, ex: 19, id: 'MV-CT10', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '1979 케이프 실루엣 울 코트', price: 1280000, img: './model-coat.png', spec: '더블 페이스 캐시미어', sizes: ['FREE'] },
+
+      // DRESS (4)
+      { isExample: true, ex: 2, id: 'MV-DR01', cat: 'dress', catLabel: 'DRESS', badge: 'BEST', name: '리틀 블랙 실크 플레어 드레스', price: 760000, img: './cat-dress.png', spec: '실크 혼방 · 블랙', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 7, id: 'MV-DR04', cat: 'dress', catLabel: 'DRESS', badge: 'NEW', name: '새틴 타이 넥 플리츠 원피스', price: 720000, img: './cat-dress.png', spec: '실크 새틴 · 딥 네이비', sizes: ['S', 'M'] },
+      { isExample: true, ex: 12, id: 'MV-DR08', cat: 'dress', catLabel: 'DRESS', badge: '', name: '쉬폰 슬리브 크레이프 미디 드레스', price: 740000, img: './hero.png', spec: '실크 쉬폰+울 · 블랙', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 17, id: 'MV-DR09', cat: 'dress', catLabel: 'DRESS', badge: '', name: '마레 핀턱 코튼 롱 원피스', price: 480000, img: './cat-dress.png', spec: '코튼 100% · 아이보리', sizes: ['S', 'M'] },
+
+      // KNIT & TOP (3)
+      { isExample: true, ex: 3, id: 'MV-KN01', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'BEST', name: '트리플 리본 라운드 울 니트', price: 458000, img: './model-skirt.png', spec: '파인 울 100% · 크림', sizes: ['FREE'] },
+      { isExample: true, ex: 8, id: 'MV-TP02', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW', name: '실크 보우 타이 블라우스', price: 498000, img: './cat-knit.png', spec: '실크 100% · 아이보리', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 13, id: 'MV-KN10', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '캐시미어 롱 가디건 로브', price: 590000, img: './cat-knit.png', spec: '캐시미어 80% · 블랙', sizes: ['FREE'] },
+
+      // SKIRT & PANTS (4)
+      { isExample: true, ex: 4, id: 'MV-SK01', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'BEST', name: 'H라인 울 미디 스커트', price: 558000, img: './model-skirt.png', spec: '울 100% · 블랙', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 9, id: 'MV-PT04', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'BEST', name: '모던 테일러드 울 슬랙스', price: 458000, img: './model-pants.png', spec: '버진 울 · 블랙', sizes: ['S', 'M'] },
+      { isExample: true, ex: 14, id: 'MV-PT05', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'NEW', name: '벨티드 투턱 앵클 팬츠', price: 488000, img: './model-pants.png', spec: '울 혼방 · 차콜', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 18, id: 'MV-SK03', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '볼륨 플레어 롱 스커트', price: 418000, img: './cat-bottom.png', spec: '실크 타프타 · 블랙', sizes: ['S', 'M', 'L'] },
+
+      // HAT & SCARF (3)
+      { isExample: true, ex: 5, id: 'MV-AC01', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'BEST', name: '마레 실크 트윌 쁘띠 스카프', price: 240000, img: './cat-acc.png', spec: '실크 100% · 모노톤', sizes: ['FREE'] },
+      { isExample: true, ex: 10, id: 'MV-AC02', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'BEST', name: '파리지엔 울 펠트 베레', price: 290000, img: './cat-acc.png', spec: '메리노 펠트 · 블랙', sizes: ['FREE'] },
+      { isExample: true, ex: 15, id: 'MV-AC04', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'NEW', name: '캐시미어 프린지 롱 머플러', price: 360000, img: './cat-acc.png', spec: '캐시미어 100% · 아이보리', sizes: ['FREE'] },
     ];
 
     const CAT_META = {
@@ -1046,7 +1040,30 @@
       catch (e) { showToast('저장 공간이 부족합니다. 상품 수를 줄이거나 이전 상품을 삭제해 주세요.'); return false; }
     }
     let customProducts = loadCustomProducts();
-    let PRODUCTS = customProducts.concat(BASE_PRODUCTS);
+
+    /* ===== 예시 상품 자동 차감 =====
+       실제 등록 상품 R개 = 기본 코드의 isExample:false 상품 + ADMIN에서 등록한 상품
+       → 예시 상품은 (20 - R)개만 노출하고, ex 번호가 큰 예시부터 자동으로 빠집니다.
+       실제 상품이 20개가 되면 예시는 0개가 되어 사이트에는 실물 상품만 남습니다.
+       앞으로 실제 상품을 추가할 때는 isExample: false 로 넣으면 이 규칙이 그대로 적용됩니다. */
+    const DISPLAY_TARGET = 20;
+    const REAL_BASE = BASE_PRODUCTS.filter(p => !p.isExample);
+    const EXAMPLE_BASE = BASE_PRODUCTS.filter(p => p.isExample)
+      .slice()
+      .sort((a, b) => (a.ex || 0) - (b.ex || 0));
+
+    function exampleQuota(realCount) {
+      return Math.min(EXAMPLE_BASE.length, Math.max(0, DISPLAY_TARGET - realCount));
+    }
+
+    function buildProducts() {
+      const real = customProducts.concat(REAL_BASE);
+      const keep = exampleQuota(real.length);
+      const dropped = new Set(EXAMPLE_BASE.slice(keep).map(p => p.id));
+      return real.concat(BASE_PRODUCTS.filter(p => p.isExample && !dropped.has(p.id)));
+    }
+
+    let PRODUCTS = buildProducts();
 
     const state = { cat: 'all', selectedSizes: {}, selectedColors: {}, wishes: new Set(), bag: [] };
     const grid = document.getElementById('productGrid');
@@ -1068,7 +1085,7 @@
     function productColors(p) { return (p && p.colors && p.colors.length) ? p.colors : null; }
 
     function renderStyledStrip() {
-      const picks = ['MV-CT01', 'MV-KN01', 'MV-SK01'].map(id => PRODUCTS.find(p => p.id === id));
+      const picks = ['MV-CT01', 'MV-KN01', 'MV-SK01'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
       look01Strip.innerHTML = picks.map(p => `
         <div class="mini-prod">
           <img src="${p.img}" alt="${p.name}" />
@@ -1211,7 +1228,19 @@
     /* ===== ADMIN : 상품 등록 / 삭제 / JSON 내보내기 ===== */
     const adminBg = document.getElementById('adminBg');
     const adminListEl = document.getElementById('adminList');
+    const adminStatsEl = document.getElementById('adminStats');
     let pendingPhoto = '';
+
+    /* 관리자 패널 상단 상태줄 — 고객 화면에는 보이지 않습니다. */
+    function updateAdminStats() {
+      if (!adminStatsEl) return;
+      const real = customProducts.length + REAL_BASE.length;
+      const shown = exampleQuota(real);
+      const over = real >= DISPLAY_TARGET;
+      adminStatsEl.innerHTML =
+        '<span class="as-main">실제 등록 <b>' + real + '</b>개 · 예시 <b>' + shown + '</b>개 표시 중</span>' +
+        '<span class="as-sub">' + (over ? '예시 종료 — 실물 상품만 노출됩니다' : '20개 도달 시 예시 자동 종료') + '</span>';
+    }
 
     function refreshAdminThumb() {
       const cat = document.getElementById('admCat').value;
@@ -1219,6 +1248,7 @@
     }
 
     function renderAdminList() {
+      updateAdminStats();
       if (!customProducts.length) {
         adminListEl.innerHTML = '<p class="admin-empty">아직 등록한 상품이 없습니다. 위에서 첫 상품을 등록해 보세요.</p>';
         return;
@@ -1306,7 +1336,7 @@
       const next = [product].concat(customProducts);
       if (!saveCustomProducts(next)) return;
       customProducts = next;
-      PRODUCTS = customProducts.concat(BASE_PRODUCTS);
+      PRODUCTS = buildProducts();
       state.selectedSizes[product.id] = product.sizes[0];
       renderProducts();
       renderAdminList();
@@ -1332,7 +1362,7 @@
       const next = customProducts.filter(p => p.id !== id);
       if (!saveCustomProducts(next)) return;
       customProducts = next;
-      PRODUCTS = customProducts.concat(BASE_PRODUCTS);
+      PRODUCTS = buildProducts();
       state.bag = state.bag.filter(i => i.id !== id);
       renderProducts();
       renderBag();
