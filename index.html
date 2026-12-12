@@ -582,6 +582,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
+    .launch-gallery.g4 { grid-template-columns: repeat(2, 1fr); }
     @media (max-width: 520px) { .launch-gallery { gap: 6px; } }
     .launch-shot {
       border: 0;
@@ -723,6 +724,37 @@
     </section>
 
     <section class="launch-sec" id="new">
+      <div class="launch-head">
+        <div class="eyebrow">New Arrival · 2026 Winter</div>
+        <h2>코듀로이 와이드 카고 팬츠</h2>
+        <div class="en">CORDUROY WIDE CARGO PANTS · BEIGE / CHARCOAL / IVORY / INDIAN PINK</div>
+        <div class="launch-price">각 89,000원</div>
+      </div>
+      <div class="launch-gallery g4">
+        <button class="launch-shot" type="button" data-detail="MV-PT11" data-color="beige" aria-label="코듀로이 와이드 카고 팬츠 베이지 착장 화보 크게 보기">
+          <img src="./corduroy-cargo-beige.jpg" alt="코듀로이 와이드 카고 팬츠 베이지 착장 룩북" />
+          <span class="cap"><span>BEIGE</span><span>베이지</span></span>
+        </button>
+        <button class="launch-shot" type="button" data-detail="MV-PT12" data-color="charcoal" aria-label="코듀로이 와이드 카고 팬츠 차콜 착장 화보 크게 보기">
+          <img src="./corduroy-cargo-charcoal.jpg" alt="코듀로이 와이드 카고 팬츠 차콜 착장 룩북" />
+          <span class="cap"><span>CHARCOAL</span><span>차콜</span></span>
+        </button>
+        <button class="launch-shot" type="button" data-detail="MV-PT13" data-color="ivory" aria-label="코듀로이 와이드 카고 팬츠 아이보리 착장 화보 크게 보기">
+          <img src="./corduroy-cargo-ivory.jpg" alt="코듀로이 와이드 카고 팬츠 아이보리 착장 룩북" />
+          <span class="cap"><span>IVORY</span><span>아이보리</span></span>
+        </button>
+        <button class="launch-shot" type="button" data-detail="MV-PT14" data-color="pink" aria-label="코듀로이 와이드 카고 팬츠 인디핑크 착장 화보 크게 보기">
+          <img src="./corduroy-cargo-pink.jpg" alt="코듀로이 와이드 카고 팬츠 인디핑크 착장 룩북" />
+          <span class="cap"><span>INDIAN PINK</span><span>인디핑크</span></span>
+        </button>
+      </div>
+      <div class="launch-foot">
+        <button type="button" data-detail="MV-PT11" data-color="beige">4 COLORWAYS · FREE — 상세 보기</button>
+        <div class="note">골지 코튼 코듀로이 · 허리 전체 밴딩 + 스트링(메탈 팁) · 플랩 카고 포켓 · 밑단 조임 없는 일자 와이드</div>
+      </div>
+    </section>
+
+    <section class="launch-sec" id="new-knit">
       <div class="launch-head">
         <div class="eyebrow">New Arrival · 2026 Winter</div>
         <h2>마레 스트라이프 하이넥 집업 니트</h2>
@@ -967,6 +999,54 @@
          - 화면 노출 = 실제 R개 + 예시 (30 - R)개 → 실제 상품이 30개가 되면 예시는 0개가 됩니다. */
 
       // 실제 등록 상품 (isExample: false) — 예시 차감의 기준이 되는 상품
+      { isExample: false, id: 'MV-PT11', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'NEW',
+        name: '코듀로이 와이드 카고 팬츠 · 베이지',
+        nameEn: 'Corduroy Wide Cargo Pants · Beige',
+        price: 89000,
+        img: './corduroy-cargo-beige.jpg',
+        spec: '코튼 코듀로이 · 베이지 · 아이보리 스트링(메탈 팁)',
+        sizes: ['FREE'],
+        desc: '골지 결이 살아 있는 코튼 코듀로이에 허리 전체 밴딩과 아이보리 스트링, 메탈 팁을 얹은 와이드 카고 팬츠입니다. 양쪽 허벅지의 플랩 카고 포켓과 사선 주머니가 실용적인 결을 더하고, 밑단 조임 없이 일자로 떨어지는 실루엣이 다리를 길게 끌어 줍니다. 크림 캐시미어 니트에 낙낙하게 걸치거나 테일러드 코트 안에 받쳐 입으면 편안함과 우아함이 함께 가는 메르벨다운 착장이 됩니다. FREE 사이즈.',
+        colors: [
+          { key: 'beige', name: '베이지', swatch: '#c9b392', look: './corduroy-cargo-beige.jpg', product: './corduroy-cargo-beige-product.jpg' }
+        ] },
+
+      { isExample: false, id: 'MV-PT12', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'NEW',
+        name: '코듀로이 와이드 카고 팬츠 · 차콜',
+        nameEn: 'Corduroy Wide Cargo Pants · Charcoal',
+        price: 89000,
+        img: './corduroy-cargo-charcoal.jpg',
+        spec: '코튼 코듀로이 · 차콜 · 차콜 스트링(메탈 팁)',
+        sizes: ['FREE'],
+        desc: '차콜 코튼 코듀로이에 같은 톤의 스트링과 메탈 팁을 맞춘 와이드 카고 팬츠입니다. 허리 전체 밴딩 위로 스트링이 길게 떨어지고, 플랩 카고 포켓과 사선 주머니, 밑단 조임 없는 일자 와이드 핏이 단정한 세로 라인을 만듭니다. 블랙 터틀넥 위에 카멜 더블 코트를 걸치고 검정 로퍼를 신으면 메르벨의 파리지엔 무드가 가장 곧게 드러나는 조합이 됩니다. FREE 사이즈.',
+        colors: [
+          { key: 'charcoal', name: '차콜', swatch: '#4a4f52', look: './corduroy-cargo-charcoal.jpg', product: './corduroy-cargo-charcoal-product.jpg' }
+        ] },
+
+      { isExample: false, id: 'MV-PT13', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'NEW',
+        name: '코듀로이 와이드 카고 팬츠 · 아이보리',
+        nameEn: 'Corduroy Wide Cargo Pants · Ivory',
+        price: 89000,
+        img: './corduroy-cargo-ivory.jpg',
+        spec: '코튼 코듀로이 · 아이보리 · 아이보리 스트링(메탈 팁)',
+        sizes: ['FREE'],
+        desc: '아이보리 코튼 코듀로이의 결을 그대로 살린 와이드 카고 팬츠입니다. 허리 전체 밴딩과 같은 톤의 스트링, 메탈 팁, 양쪽 플랩 카고 포켓, 사선 주머니까지 단정하게 마무리하고 밑단은 조임 없이 일자로 떨어뜨렸습니다. 크림 트위드 자켓이나 샴페인 니트 위에 걸치면 화이트 톤이 겹쳐지며 부드럽게 정돈된 겨울 착장이 됩니다. FREE 사이즈.',
+        colors: [
+          { key: 'ivory', name: '아이보리', swatch: '#efe8d8', look: './corduroy-cargo-ivory.jpg', product: './corduroy-cargo-ivory-product.jpg' }
+        ] },
+
+      { isExample: false, id: 'MV-PT14', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'NEW',
+        name: '코듀로이 와이드 카고 팬츠 · 인디핑크',
+        nameEn: 'Corduroy Wide Cargo Pants · Indian Pink',
+        price: 89000,
+        img: './corduroy-cargo-pink.jpg',
+        spec: '코튼 코듀로이 · 인디핑크 · 블랙 스트링(메탈 팁)',
+        sizes: ['FREE'],
+        desc: '더스티로즈 빛 인디핑크 코튼 코듀로이에 블랙 스트링과 메탈 팁을 대비시킨 와이드 카고 팬츠입니다. 허리 전체 밴딩, 플랩 카고 포켓, 사선 주머니, 밑단 조임 없는 일자 와이드 핏으로 잡아 핑크인데도 차분하게 떨어집니다. 크림 케이블 니트를 낙낙하게 걸치고 발레 플랫을 신으면 로즈 톤이 한층 따뜻하게 살아나는 메르벨다운 착장이 됩니다. FREE 사이즈.',
+        colors: [
+          { key: 'pink', name: '인디핑크', swatch: '#c98f8c', look: './corduroy-cargo-pink.jpg', product: './corduroy-cargo-pink-product.jpg' }
+        ] },
+
       { isExample: false, id: 'MV-KN11', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW',
         name: '마레 스트라이프 하이넥 집업 니트',
         nameEn: 'Marais Stripe High-Neck Zip-Up Knit',
