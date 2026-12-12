@@ -706,7 +706,7 @@
       </div>
       <nav class="mast-nav">
         <a href="#lookbook">Editorial</a>
-        <a href="#collection">Collection (20)</a>
+        <a href="#collection">Collection (30)</a>
       </nav>
     </header>
 
@@ -771,16 +771,16 @@
     <section class="catalog-sec" id="collection">
       <div class="sec-title-row">
         <h3>ALL COLLECTION</h3>
-        <span id="resultMeta">20 ITEMS</span>
+        <span id="resultMeta">30 ITEMS</span>
       </div>
 
       <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-cat="all">ALL (20)</button>
-        <button class="filter-btn" data-cat="outer">JACKET &amp; COAT (5)</button>
-        <button class="filter-btn" data-cat="dress">DRESS (4)</button>
-        <button class="filter-btn" data-cat="knit">KNIT &amp; TOP (4)</button>
-        <button class="filter-btn" data-cat="bottom">SKIRT &amp; PANTS (4)</button>
-        <button class="filter-btn" data-cat="acc">HAT &amp; SCARF (3)</button>
+        <button class="filter-btn active" data-cat="all">ALL (30)</button>
+        <button class="filter-btn" data-cat="outer">JACKET &amp; COAT (7)</button>
+        <button class="filter-btn" data-cat="dress">DRESS (6)</button>
+        <button class="filter-btn" data-cat="knit">KNIT &amp; TOP (6)</button>
+        <button class="filter-btn" data-cat="bottom">SKIRT &amp; PANTS (6)</button>
+        <button class="filter-btn" data-cat="acc">HAT &amp; SCARF (5)</button>
       </div>
 
       <div class="collection-grid" id="productGrid"></div>
@@ -964,7 +964,7 @@
          - isExample: true  → 브랜드 무드를 채워 두는 예시 상품. 실물 상품이 등록되면 자동으로 줄어듭니다.
          - isExample: false → 실제 등록 상품. 이 개수(R)만큼 예시가 1개씩 빠집니다.
          - ex: 예시 노출 우선순위(낮을수록 오래 남음).
-         - 화면 노출 = 실제 R개 + 예시 (20 - R)개 → 실제 상품이 20개가 되면 예시는 0개가 됩니다. */
+         - 화면 노출 = 실제 R개 + 예시 (30 - R)개 → 실제 상품이 30개가 되면 예시는 0개가 됩니다. */
 
       // 실제 등록 상품 (isExample: false) — 예시 차감의 기준이 되는 상품
       { isExample: false, id: 'MV-KN11', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW',
@@ -981,37 +981,47 @@
           { key: 'pink', name: '그레이 핑크', swatch: 'linear-gradient(135deg,#aab0b3 0 52%,#e7b6c3 52% 100%)', look: './marais-pink-look.jpg', product: './marais-pink-product.jpg' }
         ] },
 
-      /* 예시 상품 (19개) — 실물 상품이 등록될 때마다 ex 번호가 큰 것부터 자동으로 빠집니다.
+      /* 예시 상품 (29개) — 실물 상품이 등록될 때마다 ex 번호가 큰 것부터 자동으로 빠집니다.
          ex 번호는 카테고리를 번갈아 매겨, 예시가 줄어도 한 카테고리만 사라지지 않게 했습니다. */
 
-      // JACKET & COAT (5)
+      // JACKET & COAT (7)
       { isExample: true, ex: 1, id: 'MV-CT01', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '캐시미어 블렌드 더블브레스트 코트', price: 1088000, img: './ex-mv-ct01.jpg', spec: '캐시미어 울 · 블랙', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 6, id: 'MV-CT02', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '플랩 포켓 카라 숏 코트', price: 778000, img: './ex-mv-ct02.jpg', spec: '울 블렌드 · 아이보리', sizes: ['S', 'M'] },
       { isExample: true, ex: 11, id: 'MV-JK05', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'SIGNATURE', name: '1979 브레이드 트위드 자켓', price: 1180000, img: './ex-mv-jk05.jpg', spec: '울 트위드 · 블랙', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 16, id: 'MV-PD06', cat: 'outer', catLabel: 'JACKET & COAT', badge: '', name: '퀼팅 벨티드 구스 다운 패딩', price: 1090000, img: './ex-mv-pd06.jpg', spec: '구스다운 90:10 · 블랙', sizes: ['S', 'M'] },
       { isExample: true, ex: 19, id: 'MV-CT10', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'BEST', name: '1979 케이프 실루엣 울 코트', price: 1280000, img: './ex-mv-ct10.jpg', spec: '더블 페이스 캐시미어', sizes: ['FREE'] },
+      { isExample: true, ex: 20, id: 'MV-CT04', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'SIGNATURE', name: '벨벳 라펠 벨티드 미디 코트', price: 986000, img: './ex-mv-ct04.jpg', spec: '코튼 벨벳 · 딥 모브', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 25, id: 'MV-JK07', cat: 'outer', catLabel: 'JACKET & COAT', badge: 'NEW', name: '샴페인 세퀸 칼라리스 크롭 자켓', price: 1240000, img: './ex-mv-jk07.jpg', spec: '실크 시퀸 · 샴페인', sizes: ['S', 'M'] },
 
-      // DRESS (4)
+      // DRESS (6)
       { isExample: true, ex: 2, id: 'MV-DR01', cat: 'dress', catLabel: 'DRESS', badge: 'BEST', name: '리틀 블랙 실크 플레어 드레스', price: 760000, img: './ex-mv-dr01.jpg', spec: '실크 혼방 · 블랙', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 7, id: 'MV-DR04', cat: 'dress', catLabel: 'DRESS', badge: 'NEW', name: '새틴 타이 넥 플리츠 원피스', price: 720000, img: './ex-mv-dr04.jpg', spec: '실크 새틴 · 딥 네이비', sizes: ['S', 'M'] },
       { isExample: true, ex: 12, id: 'MV-DR08', cat: 'dress', catLabel: 'DRESS', badge: '', name: '쉬폰 슬리브 크레이프 미디 드레스', price: 740000, img: './ex-mv-dr08.jpg', spec: '실크 쉬폰+울 · 블랙', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 17, id: 'MV-DR09', cat: 'dress', catLabel: 'DRESS', badge: '', name: '마레 핀턱 코튼 롱 원피스', price: 480000, img: './ex-mv-dr09.jpg', spec: '코튼 100% · 아이보리', sizes: ['S', 'M'] },
+      { isExample: true, ex: 21, id: 'MV-DR02', cat: 'dress', catLabel: 'DRESS', badge: 'SIGNATURE', name: '코울 백 벨벳 미디 드레스', price: 820000, img: './ex-mv-dr02.jpg', spec: '실크 벨벳 · 딥 버건디', sizes: ['S', 'M'] },
+      { isExample: true, ex: 26, id: 'MV-DR11', cat: 'dress', catLabel: 'DRESS', badge: 'NEW', name: '자카드 셔링 슬리브 미디 원피스', price: 690000, img: './ex-mv-dr11.jpg', spec: '실크 자카드 · 샴페인', sizes: ['S', 'M', 'L'] },
 
-      // KNIT & TOP (3)
+      // KNIT & TOP (5)
       { isExample: true, ex: 3, id: 'MV-KN01', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'BEST', name: '트리플 리본 라운드 울 니트', price: 458000, img: './ex-mv-kn01.jpg', spec: '파인 울 100% · 크림', sizes: ['FREE'] },
       { isExample: true, ex: 8, id: 'MV-TP02', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW', name: '실크 보우 타이 블라우스', price: 498000, img: './ex-mv-tp02.jpg', spec: '실크 100% · 아이보리', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 13, id: 'MV-KN10', cat: 'knit', catLabel: 'KNIT & TOP', badge: '', name: '캐시미어 롱 가디건 로브', price: 590000, img: './ex-mv-kn10.jpg', spec: '캐시미어 80% · 블랙', sizes: ['FREE'] },
+      { isExample: true, ex: 22, id: 'MV-KN04', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'BEST', name: '오프숄더 모헤어 케이블 니트', price: 398000, img: './ex-mv-kn04.jpg', spec: '모헤어 블렌드 · 크림', sizes: ['FREE'] },
+      { isExample: true, ex: 27, id: 'MV-TP07', cat: 'knit', catLabel: 'KNIT & TOP', badge: 'NEW', name: '실크 시폰 러플 카라 블라우스', price: 428000, img: './ex-mv-tp07.jpg', spec: '실크 시폰 · 아이보리', sizes: ['S', 'M', 'L'] },
 
-      // SKIRT & PANTS (4)
+      // SKIRT & PANTS (6)
       { isExample: true, ex: 4, id: 'MV-SK01', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'BEST', name: 'H라인 울 미디 스커트', price: 558000, img: './ex-mv-sk01.jpg', spec: '울 100% · 블랙', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 9, id: 'MV-PT04', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'BEST', name: '모던 테일러드 울 슬랙스', price: 458000, img: './ex-mv-pt04.jpg', spec: '버진 울 · 블랙', sizes: ['S', 'M'] },
       { isExample: true, ex: 14, id: 'MV-PT05', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'NEW', name: '벨티드 투턱 앵클 팬츠', price: 488000, img: './ex-mv-pt05.jpg', spec: '울 혼방 · 차콜', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 18, id: 'MV-SK03', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '볼륨 플레어 롱 스커트', price: 418000, img: './ex-mv-sk03.jpg', spec: '실크 타프타 · 블랙', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 23, id: 'MV-SK05', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: '', name: '코튼 트윌 A라인 롱 스커트', price: 398000, img: './ex-mv-sk05.jpg', spec: '코튼 트윌 · 샌드', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 28, id: 'MV-PT09', cat: 'bottom', catLabel: 'SKIRT & PANTS', badge: 'BEST', name: '샴페인 새틴 와이드 트라우저', price: 498000, img: './ex-mv-pt09.jpg', spec: '실크 새틴 · 샴페인', sizes: ['S', 'M'] },
 
-      // HAT & SCARF (3)
+      // HAT & SCARF (5)
       { isExample: true, ex: 5, id: 'MV-AC01', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'BEST', name: '마레 실크 트윌 쁘띠 스카프', price: 240000, img: './ex-mv-ac01.jpg', spec: '실크 100% · 모노톤', sizes: ['FREE'] },
       { isExample: true, ex: 10, id: 'MV-AC02', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'BEST', name: '파리지엔 울 펠트 베레', price: 290000, img: './ex-mv-ac02.jpg', spec: '메리노 펠트 · 블랙', sizes: ['FREE'] },
       { isExample: true, ex: 15, id: 'MV-AC04', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'NEW', name: '캐시미어 프린지 롱 머플러', price: 360000, img: './ex-mv-ac04.jpg', spec: '캐시미어 100% · 아이보리', sizes: ['FREE'] },
+      { isExample: true, ex: 24, id: 'MV-AC03', cat: 'acc', catLabel: 'HAT & SCARF', badge: '', name: '자카드 실크 스톨', price: 320000, img: './ex-mv-ac03.jpg', spec: '실크 자카드 · 샴페인', sizes: ['FREE'] },
+      { isExample: true, ex: 29, id: 'MV-AC08', cat: 'acc', catLabel: 'HAT & SCARF', badge: 'NEW', name: '울 펠트 클로슈 햇', price: 310000, img: './ex-mv-ac08.jpg', spec: '메리노 울 펠트 · 블랙', sizes: ['FREE'] },
     ];
 
     const CAT_META = {
@@ -1043,10 +1053,10 @@
 
     /* ===== 예시 상품 자동 차감 =====
        실제 등록 상품 R개 = 기본 코드의 isExample:false 상품 + ADMIN에서 등록한 상품
-       → 예시 상품은 (20 - R)개만 노출하고, ex 번호가 큰 예시부터 자동으로 빠집니다.
-       실제 상품이 20개가 되면 예시는 0개가 되어 사이트에는 실물 상품만 남습니다.
+       → 예시 상품은 (30 - R)개만 노출하고, ex 번호가 큰 예시부터 자동으로 빠집니다.
+       실제 상품이 30개가 되면 예시는 0개가 되어 사이트에는 실물 상품만 남습니다.
        앞으로 실제 상품을 추가할 때는 isExample: false 로 넣으면 이 규칙이 그대로 적용됩니다. */
-    const DISPLAY_TARGET = 20;
+    const DISPLAY_TARGET = 30;
     const REAL_BASE = BASE_PRODUCTS.filter(p => !p.isExample);
     const EXAMPLE_BASE = BASE_PRODUCTS.filter(p => p.isExample)
       .slice()
@@ -1239,7 +1249,7 @@
       const over = real >= DISPLAY_TARGET;
       adminStatsEl.innerHTML =
         '<span class="as-main">실제 등록 <b>' + real + '</b>개 · 예시 <b>' + shown + '</b>개 표시 중</span>' +
-        '<span class="as-sub">' + (over ? '예시 종료 — 실물 상품만 노출됩니다' : '20개 도달 시 예시 자동 종료') + '</span>';
+        '<span class="as-sub">' + (over ? '예시 종료 — 실물 상품만 노출됩니다' : '30개 도달 시 예시 자동 종료') + '</span>';
     }
 
     function refreshAdminThumb() {
