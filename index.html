@@ -706,8 +706,9 @@
         <button class="bag-trigger" id="openBagBtn" type="button">BAG (<span id="bagCount">0</span>)</button>
       </div>
       <nav class="mast-nav">
+        <a href="#new">New</a>
         <a href="#lookbook">Editorial</a>
-        <a href="#collection">Collection (30)</a>
+        <a href="#collection">Shop (30)</a>
       </nav>
     </header>
 
@@ -808,6 +809,7 @@
 
       <div class="filter-bar" id="filterBar">
         <button class="filter-btn active" data-cat="all">ALL (30)</button>
+        <button class="filter-btn" data-cat="shop">SHOP (15)</button>
         <button class="filter-btn" data-cat="outer">JACKET &amp; COAT (7)</button>
         <button class="filter-btn" data-cat="dress">DRESS (6)</button>
         <button class="filter-btn" data-cat="knit">KNIT &amp; TOP (6)</button>
@@ -1307,19 +1309,30 @@
       `).join('');
     }
 
+    /* SHOP 카테고리 = 실제 판매 등록 상품만 (브랜드 무드용 예시 상품 제외) */
+    const SHOP_CAT = 'shop';
+    function forSale(p) { return !p.isExample; }
+    function productsFor(cat) {
+      if (cat === 'all') return PRODUCTS;
+      if (cat === SHOP_CAT) return PRODUCTS.filter(forSale);
+      return PRODUCTS.filter(p => p.cat === cat);
+    }
+
     function syncFilterCounts() {
       document.querySelectorAll('.filter-btn').forEach(b => {
         const cat = b.dataset.cat;
-        const n = cat === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === cat).length;
-        b.textContent = (cat === 'all' ? 'ALL' : CAT_META[cat].label) + ' (' + n + ')';
+        const n = productsFor(cat).length;
+        const label = cat === 'all' ? 'ALL' : (cat === SHOP_CAT ? 'SHOP' : CAT_META[cat].label);
+        b.textContent = label + ' (' + n + ')';
       });
+      const shopCount = productsFor(SHOP_CAT).length;
       const link = document.querySelector('.mast-nav a[href="#collection"]');
-      if (link) link.textContent = 'Collection (' + PRODUCTS.length + ')';
+      if (link) link.textContent = 'Shop (' + shopCount + ')';
     }
 
     function renderProducts() {
       syncFilterCounts();
-      const list = state.cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === state.cat);
+      const list = productsFor(state.cat);
       resultMeta.textContent = `${list.length} ITEMS`;
       grid.innerHTML = list.map(p => {
         const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['FREE'];
