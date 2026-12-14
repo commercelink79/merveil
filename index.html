@@ -1325,9 +1325,8 @@
         const label = cat === 'all' ? 'ALL' : (cat === SHOP_CAT ? 'SHOP' : CAT_META[cat].label);
         b.textContent = label + ' (' + n + ')';
       });
-      const shopCount = productsFor(SHOP_CAT).length;
       const link = document.querySelector('.mast-nav a[href="#collection"]');
-      if (link) link.textContent = 'Shop (' + shopCount + ')';
+      if (link) link.textContent = 'Shop (' + PRODUCTS.length + ')';
     }
 
     function renderProducts() {
