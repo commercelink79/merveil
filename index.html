@@ -3,18 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>MERVEIL · PARIS</title>
+  <title>MERVEIL | 매일의 파리지엔 워드로브</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Pretendard:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
-      --stone: #f5f3ef;
+      --surface: #f7f7f7;
       --ink: #111111;
-      --muted: #76726c;
-      --line: #e6e2da;
-      --gold: #9a8356;
+      --muted: #767676;
+      --line: #eaeaea;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -22,250 +21,298 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Crimson Text', 'Cormorant Garamond', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
     }
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
-    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; }
 
-    /* Sticky Minimalist Header */
-    .header {
-      position: sticky;
+    /* ===== MONAKI-STYLE FIXED HEADER ===== */
+    .site-header {
+      position: fixed;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-      padding: 16px 20px 14px;
-    }
-    .head-top {
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: 76px;
+      padding: 0 36px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      transition: background 0.2s ease;
     }
-    .brand-center { text-align: center; }
-    .brand {
-      font-family: 'Cinzel', 'Bodoni Moda', 'Cormorant Garamond', serif;
-      font-size: clamp(26px, 5.5vw, 38px);
-      letter-spacing: 0.28em;
-      font-weight: 600;
-      margin: 0;
-      line-height: 1;
-      text-indent: 0.28em;
-    }
-    .sub-origin {
-      margin-top: 5px;
-      font-size: 8.5px;
-      letter-spacing: 0.42em;
-      color: var(--muted);
-    }
-    .bag-trigger {
-      justify-self: end;
-      background: none;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      padding: 7px 12px;
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
       font-size: 11px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .nav-right { justify-content: flex-end; }
+    .nav-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      position: relative;
+    }
+    .nav-btn:hover, .nav-left a:hover { opacity: 0.55; }
+    .brand-logo {
+      font-family: 'Cormorant Garamond', 'Crimson Text', serif;
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: 0.36em;
+      text-indent: 0.36em;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      font-size: 11px;
+      letter-spacing: 0.14em;
       cursor: pointer;
     }
-    .mast-nav {
-      display: flex;
-      justify-content: center;
-      gap: 22px;
-      margin-top: 12px;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-    .mast-nav a { color: var(--ink); text-decoration: none; }
-
-    /* Full-bleed Editorial Campaign Hero */
-    .campaign-hero {
-      position: relative;
-      background: var(--stone);
-      border-bottom: 1px solid var(--line);
-    }
-    .campaign-hero img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      max-height: 520px;
-      object-fit: cover;
-      display: block;
-    }
-    .campaign-caption {
-      padding: 28px 20px 32px;
-      text-align: center;
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-    }
-    .campaign-caption .eyebrow {
-      font-size: 10px;
-      letter-spacing: 0.34em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-    .campaign-caption h2 {
-      font-family: 'Cormorant Garamond', 'Hahmlet', serif;
-      font-size: clamp(24px, 4.5vw, 34px);
-      font-weight: 500;
-      margin: 10px 0 10px;
-      line-height: 1.3;
-    }
-    .campaign-caption p {
-      max-width: 540px;
-      margin: 0 auto;
-      font-size: 13.5px;
-      line-height: 1.75;
-      color: var(--muted);
+    @media (max-width: 820px) {
+      .site-header { height: 62px; padding: 0 18px; }
+      .nav-left { display: none; }
+      .mobile-menu-btn { display: inline-flex; justify-self: start; }
+      .nav-right { gap: 14px; font-size: 10.5px; }
+      .nav-right .hide-sm { display: none; }
+      .brand-logo { font-size: 18px; letter-spacing: 0.3em; text-indent: 0.3em; }
     }
 
-    /* Lookbook Styling Sections (Editorial Photo + Styled Items Strip) */
-    .lookbook-sec {
-      padding: 36px 20px 16px;
-      border-bottom: 1px solid var(--line);
+    /* Mobile Drawer Menu */
+    .mobile-nav-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.32);
+      display: none;
     }
-    .sec-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 18px;
-    }
-    .sec-title-row h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 15px;
-      letter-spacing: 0.2em;
-      margin: 0;
-    }
-    .sec-title-row span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .look-block {
-      margin-bottom: 34px;
-    }
-    .look-feature {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: center;
-      background: var(--stone);
-      padding: 16px;
-    }
-    @media (max-width: 680px) {
-      .look-feature { grid-template-columns: 1fr; padding: 12px; }
-    }
-    .look-feature img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      max-height: 400px;
-      object-fit: cover;
-      display: block;
-    }
-    .look-feature-copy .no {
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      color: var(--gold);
-    }
-    .look-feature-copy h4 {
-      font-family: 'Cormorant Garamond', 'Hahmlet', serif;
-      font-size: 22px;
-      margin: 8px 0;
-      font-weight: 500;
-    }
-    .look-feature-copy p {
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--muted);
-      margin: 0 0 14px;
-    }
-    .styled-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-    }
-    @media (max-width: 640px) {
-      .styled-strip { grid-template-columns: repeat(2, 1fr); }
-    }
-    .mini-prod {
-      border: 1px solid var(--line);
+    .mobile-nav-bg.open { display: block; }
+    .mobile-nav-panel {
+      width: min(300px, 82vw);
+      height: 100%;
       background: #ffffff;
-      padding: 10px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 18px;
     }
-    .mini-prod img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      background: var(--stone);
-    }
-    .mini-prod .m-brand { font-size: 9.5px; letter-spacing: 0.16em; color: var(--muted); margin-top: 4px; }
-    .mini-prod .m-name { font-size: 12.5px; font-weight: 500; line-height: 1.35; }
-    .mini-prod .m-price { font-size: 13px; font-weight: 600; margin-top: auto; }
-    .mini-prod button {
-      margin-top: 6px;
-      width: 100%;
-      padding: 7px;
-      background: var(--ink);
-      color: #ffffff;
+    .mobile-nav-panel a, .mobile-nav-panel button {
+      text-align: left;
+      background: none;
       border: 0;
-      font-size: 10.5px;
+      padding: 6px 0;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
-    /* Full Catalog Grid (3:4 Portrait Boutique Grid) */
-    .catalog-sec { padding: 38px 20px 10px; }
-    .filter-bar {
+    /* Search Bar Overlay */
+    .search-bar {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      z-index: 38;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 36px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+    }
+    .search-bar.open { display: flex; }
+    .search-bar input {
+      flex: 1;
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      padding: 8px 2px;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 13px;
+      outline: none;
+      background: transparent;
+    }
+    .search-bar button {
+      background: none;
+      border: 0;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+    @media (max-width: 820px) {
+      .search-bar { top: 62px; padding: 14px 18px; }
+    }
+
+    .main-wrap {
+      padding-top: 76px;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    @media (max-width: 820px) { .main-wrap { padding-top: 62px; } }
+
+    /* ===== FULL-BLEED SPLIT HERO (MONAKI SIGNATURE) ===== */
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .hero-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-slide {
+      flex: 0 0 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: min(78vh, 760px);
+    }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+    @media (max-width: 720px) {
+      .hero-slide {
+        grid-template-columns: 1fr;
+        height: 68vh;
+      }
+      .hero-slide img:nth-child(2) { display: none; }
+    }
+    .hero-dots {
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
       display: flex;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+      z-index: 5;
     }
-    .filter-btn {
-      flex: 0 0 auto;
-      padding: 8px 14px;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 11px;
-      letter-spacing: 0.08em;
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.45);
       cursor: pointer;
     }
+    .hero-dot.active { background: #ffffff; transform: scale(1.15); }
+
+    /* ===== EDITORIAL INTRO STRIP ===== */
+    .intro-strip {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 46px 36px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: baseline;
+    }
+    .intro-title {
+      font-family: 'Crimson Text', 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+    .intro-sub {
+      font-family: 'Crimson Text', 'Pretendard', serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    @media (max-width: 720px) {
+      .intro-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 28px 18px 22px;
+      }
+    }
+
+    /* ===== MINIMAL 4-COLUMN COLLECTION GRID ===== */
+    .collection-sec {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 36px 64px;
+    }
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex: 0 0 auto;
+      background: none;
+      border: 0;
+      border-bottom: 1.5px solid transparent;
+      padding: 4px 0 6px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .filter-btn.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
+      color: var(--ink);
+      border-bottom-color: var(--ink);
     }
     .result-meta {
-      font-size: 12px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
       color: var(--muted);
-      margin-bottom: 18px;
     }
     .collection-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 36px 14px;
+    }
+    @media (max-width: 1024px) {
+      .collection-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 720px) {
-      .collection-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
+      .collection-sec { padding: 0 18px 46px; }
+      .collection-grid { grid-template-columns: repeat(2, 1fr); gap: 26px 10px; }
     }
+
     .card {
       display: flex;
       flex-direction: column;
-      background: #ffffff;
+      cursor: pointer;
     }
     .card-img {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: var(--stone);
+      background: var(--surface);
       overflow: hidden;
     }
     .card-img img {
@@ -273,200 +320,306 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.55s ease;
     }
+    .card:hover .card-img img { transform: scale(1.03); }
     .wish-float {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      width: 30px;
-      height: 30px;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 0;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.92);
-      cursor: pointer;
       font-size: 13px;
-      display: grid;
-      place-items: center;
+      line-height: 28px;
+      text-align: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
-    .wish-float.saved { color: var(--gold); border-color: var(--gold); }
-    .card-body {
-      padding: 10px 2px 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
+    .card:hover .wish-float, .wish-float.saved { opacity: 1; }
+    @media (hover: none) { .wish-float { opacity: 1; } }
+
+    .card-meta {
+      padding-top: 12px;
+      font-family: 'Pretendard', sans-serif;
     }
-    .card-brand-row {
+    .card-title-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      color: var(--muted);
+      align-items: baseline;
+      gap: 10px;
     }
     .card-title {
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.4;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink);
       margin: 0;
+      line-height: 1.4;
+      word-break: keep-all;
     }
     .card-price {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 12px;
       color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .tag-row {
+    .card-swatches {
       display: flex;
-      gap: 4px;
-      margin-top: 2px;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
     }
-    .tag-pill {
-      font-size: 9px;
-      letter-spacing: 0.12em;
-      padding: 2px 6px;
-      border: 1px solid var(--line);
-      color: var(--muted);
-    }
-    .tag-pill.hot { border-color: var(--ink); color: var(--ink); }
-    .size-row {
-      display: flex;
-      gap: 4px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
-    .size-chip {
-      border: 1px solid var(--line);
-      background: #ffffff;
-      padding: 3px 7px;
-      font-size: 10px;
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      padding: 0;
       cursor: pointer;
     }
-    .size-chip.selected {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
+    .swatch-dot.selected { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+    /* ===== ASYMMETRIC SHOWCASE (LEFT 1 LARGE + RIGHT 2x2) ===== */
+    .split-showcase {
+      max-width: 1440px;
+      margin: 0 auto 72px;
+      padding: 0 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
     }
-    .add-btn {
-      margin-top: 8px;
+    .showcase-feature {
+      background: var(--surface);
+      overflow: hidden;
+      min-height: 520px;
+    }
+    .showcase-feature img {
       width: 100%;
-      background: var(--ink);
-      color: #ffffff;
-      border: 0;
-      padding: 9px 10px;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      cursor: pointer;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 16px;
+      align-content: start;
+    }
+    .mini-card { cursor: pointer; }
+    .mini-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: var(--surface);
+      display: block;
+    }
+    .mini-card-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-top: 9px;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 12px;
+    }
+    @media (max-width: 860px) {
+      .split-showcase {
+        grid-template-columns: 1fr;
+        padding: 0 18px;
+        margin-bottom: 48px;
+      }
+      .showcase-feature { min-height: 360px; max-height: 480px; }
     }
 
-    /* Bag Drawer */
+    /* ===== EDITORIAL FULL BANNER & ABOUT ===== */
+    .editorial-banner {
+      width: 100%;
+      height: min(62vh, 540px);
+      overflow: hidden;
+      background: var(--surface);
+      margin-bottom: 56px;
+    }
+    .editorial-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+      display: block;
+    }
+    .about-sec {
+      max-width: 780px;
+      margin: 0 auto 72px;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .about-eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .about-sec h2 {
+      font-family: 'Cormorant Garamond', 'Pretendard', serif;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 400;
+      margin: 0 0 16px;
+      line-height: 1.4;
+    }
+    .about-sec p {
+      font-family: 'Pretendard', sans-serif;
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ===== MONAKI-STYLE MINIMAL FOOTER ===== */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 36px calc(22px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      gap: 12px;
+    }
+    .foot-left, .foot-right { display: flex; gap: 18px; align-items: center; }
+    .foot-right { justify-content: flex-end; }
+    .foot-center { text-align: center; }
+    .foot-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .foot-info-box {
+      display: none;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 36px 24px;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align: center;
+    }
+    .foot-info-box.open { display: block; }
+    @media (max-width: 720px) {
+      .site-footer {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      }
+      .foot-left, .foot-right { justify-content: center; }
+    }
+
+    /* ===== DRAWER & MODALS (BAG / DETAIL / ADMIN / CHECKOUT) ===== */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.42);
       display: none;
       justify-content: flex-end;
-      z-index: 60;
+      z-index: 70;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
       width: min(400px, 100%);
-      background: #ffffff;
       height: 100%;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
-      border-left: 1px solid var(--ink);
+      font-family: 'Pretendard', sans-serif;
     }
     .drawer-head {
-      padding: 18px 20px;
+      padding: 20px 22px;
       border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .drawer-head h3 { margin: 0; font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.18em; }
-    .close-btn { background: none; border: 1px solid var(--line); padding: 4px 10px; cursor: pointer; }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 14px 20px; }
+    .drawer-head h3 { margin: 0; font-size: 13px; letter-spacing: 0.16em; font-weight: 500; }
+    .close-btn {
+      background: none;
+      border: 1px solid var(--line);
+      padding: 5px 12px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 22px; }
     .bag-item {
-      border-bottom: 1px solid var(--line);
-      padding: 12px 0;
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .qty-box { display: flex; align-items: center; gap: 6px; }
-    .qty-btn { width: 24px; height: 24px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      cursor: pointer;
+    }
     .drawer-foot {
-      padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+      padding: 18px 22px calc(20px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--line);
-      background: var(--stone);
     }
-    .total-row { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 12px; }
-    .order-btn {
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .order-btn, .btn-ink {
       width: 100%;
       padding: 13px;
       background: var(--ink);
       color: #ffffff;
       border: 0;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      cursor: pointer;
-    }
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: #ffffff;
-      padding: 10px 18px;
       font-size: 12px;
-      display: none;
-      z-index: 80;
-    }
-    footer {
-      margin-top: 48px;
-      border-top: 1px solid var(--line);
-      padding: 26px 20px;
-      text-align: center;
-      font-size: 10.5px;
-      letter-spacing: 0.2em;
-      color: var(--muted);
-    }
-
-    /* ===== ADMIN PANEL & CHECKOUT ===== */
-    .foot-admin {
-      display: inline-block;
-      margin-top: 14px;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 9.5px;
-      letter-spacing: 0.18em;
-      padding: 6px 12px;
+      letter-spacing: 0.1em;
       cursor: pointer;
     }
-    .foot-admin:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-line {
+      width: 100%;
+      padding: 11px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
 
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(17, 17, 17, 0.5);
+      background: rgba(0, 0, 0, 0.48);
       display: none;
-      z-index: 70;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
     }
     .modal-bg.open { display: flex; }
-    .modal-bg.bottom { align-items: flex-end; justify-content: center; }
-    @media (min-width: 600px) { .modal-bg.bottom { align-items: center; } }
     .sheet {
-      width: min(480px, 100%);
+      width: min(560px, 100%);
       max-height: 92vh;
       background: #ffffff;
-      border: 1px solid var(--ink);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      font-family: 'Pretendard', sans-serif;
     }
     .sheet-head {
       padding: 16px 20px;
@@ -475,196 +628,39 @@
       justify-content: space-between;
       align-items: center;
     }
-    .sheet-head h3 { margin: 0; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.18em; }
-    .sheet-head .sheet-sub { display: block; margin-top: 4px; font-size: 10px; letter-spacing: 0.08em; color: var(--muted); }
+    .sheet-head h3 { margin: 0; font-size: 13px; letter-spacing: 0.16em; }
+    .sheet-sub { font-size: 11px; color: var(--muted); }
     .sheet-body { flex: 1; overflow-y: auto; padding: 18px 20px; }
-    .sheet-foot { padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--stone); }
-
-    .notice-line {
-      margin: 0 0 16px;
-      font-size: 10.5px;
-      line-height: 1.6;
-      color: var(--gold);
-      border-left: 2px solid var(--gold);
-      padding: 2px 0 2px 9px;
-    }
-    /* 관리자 전용 상태줄 (고객 화면에는 보이지 않음) */
-    .admin-stat {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 4px 10px;
-      margin: 0 0 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-    .admin-stat .as-main { font-size: 12px; color: var(--ink); }
-    .admin-stat .as-main b { font-weight: 600; color: var(--gold); }
-    .admin-stat .as-sub { font-size: 10px; letter-spacing: 0.04em; color: var(--muted); }
-    .field { margin-bottom: 12px; }
-    .field > label { display: block; font-size: 9.5px; letter-spacing: 0.16em; color: var(--muted); margin-bottom: 5px; }
-    .field input[type="text"], .field input[type="number"], .field input[type="tel"], .field select, .field textarea {
-      width: 100%;
-      border: 1px solid var(--line);
+    .sheet-foot {
+      padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
       background: #ffffff;
-      color: var(--ink);
-      padding: 9px 10px;
-      font-size: 13px;
-      font-family: inherit;
-      border-radius: 0;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .photo-box { display: flex; gap: 12px; align-items: center; }
-    .photo-thumb { width: 62px; height: 82px; border: 1px solid var(--line); background: var(--stone); object-fit: cover; display: block; }
-    .photo-note { font-size: 10px; line-height: 1.55; color: var(--muted); }
-    .photo-box input[type="file"] { font-size: 10.5px; max-width: 190px; }
-    .btn-ink {
-      width: 100%; padding: 12px; background: var(--ink); color: #ffffff; border: 0;
-      font-family: inherit; font-size: 11px; letter-spacing: 0.16em; cursor: pointer;
-    }
-    .btn-ink:disabled { background: #b9b4ab; cursor: default; }
-    .btn-line {
-      width: 100%; padding: 11px; background: #ffffff; color: var(--ink); border: 1px solid var(--ink);
-      font-family: inherit; font-size: 10.5px; letter-spacing: 0.14em; cursor: pointer;
-    }
-    .admin-list { margin-top: 18px; border-top: 1px solid var(--line); }
-    .admin-empty { font-size: 11.5px; color: var(--muted); text-align: center; padding: 18px 0 6px; }
-    .admin-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-    .admin-item img { width: 40px; height: 53px; object-fit: cover; background: var(--stone); border: 1px solid var(--line); }
-    .admin-item .meta { flex: 1; min-width: 0; }
-    .admin-item .nm { font-size: 12px; font-weight: 500; line-height: 1.35; }
-    .admin-item .dt { font-size: 10px; color: var(--muted); margin-top: 3px; }
-    .del-btn { flex: 0 0 auto; border: 1px solid var(--line); background: #ffffff; color: var(--muted); font-size: 10px; padding: 5px 8px; cursor: pointer; }
-    .del-btn[data-armed="1"] { border-color: var(--gold); color: var(--gold); }
 
-    .co-summary { border: 1px solid var(--line); background: var(--stone); padding: 12px 14px; margin-bottom: 18px; }
-    .co-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; line-height: 1.5; padding: 3px 0; }
-    .co-row.muted { color: var(--muted); }
-    .co-row.total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 9px; font-size: 14px; font-weight: 700; color: var(--ink); }
-    .pay-opts { display: grid; gap: 7px; }
-    .pay-opt { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); background: #ffffff; padding: 10px 12px; font-size: 12.5px; cursor: pointer; }
-    .pay-opt input { accent-color: #111111; margin: 0; }
-    .pay-opt:has(input:checked) { border-color: var(--ink); }
-    .agree { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; line-height: 1.5; margin: 14px 0 4px; cursor: pointer; }
-    .agree input { accent-color: #111111; margin-top: 1px; }
-    .order-result { display: none; border: 1px solid var(--ink); padding: 14px; text-align: center; margin-top: 16px; }
-    .order-result.show { display: block; }
-    .order-result .rs-eyebrow { font-size: 9px; letter-spacing: 0.24em; color: var(--gold); }
-    .order-result .rs-no { font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 0.06em; margin: 8px 0; }
-    .order-result .rs-msg { font-size: 11.5px; line-height: 1.7; color: var(--muted); }
-    .order-result .rs-meta { font-size: 11px; margin-top: 9px; color: var(--ink); }
-
-    /* ===== NEW ARRIVAL : 마레 스트라이프 하이넥 집업 니트 ===== */
-    .launch-sec {
-      padding: 34px 20px 30px;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
-    }
-    .launch-head { text-align: center; margin-bottom: 20px; }
-    .launch-head .eyebrow {
-      font-size: 10px;
-      letter-spacing: 0.34em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-    .launch-head h2 {
-      font-family: 'Cormorant Garamond', 'Hahmlet', serif;
-      font-size: clamp(21px, 4vw, 28px);
-      font-weight: 500;
-      margin: 10px 0 8px;
-      line-height: 1.35;
-    }
-    .launch-head .en { font-size: 10px; letter-spacing: 0.18em; color: var(--muted); }
-    .launch-price { margin-top: 10px; font-size: 15px; font-weight: 700; }
-    .launch-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .launch-gallery.g4 { grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 520px) { .launch-gallery { gap: 6px; } }
-    .launch-shot {
-      border: 0;
-      padding: 0;
-      background: var(--stone);
-      cursor: pointer;
-      display: block;
-      text-align: left;
-      font-family: inherit;
-      color: var(--ink);
-    }
-    .launch-shot img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
-    .launch-shot .cap {
-      display: flex;
-      justify-content: space-between;
-      gap: 4px;
-      font-size: 9.5px;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      padding: 7px 2px 0;
-    }
-    @media (max-width: 520px) { .launch-shot .cap { font-size: 8.5px; letter-spacing: 0.03em; } }
-    .launch-foot { text-align: center; margin-top: 18px; }
-    .launch-foot button {
-      border: 1px solid var(--ink);
-      background: #ffffff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      padding: 11px 20px;
-      cursor: pointer;
-    }
-    .launch-foot .note { margin-top: 10px; font-size: 10.5px; color: var(--muted); letter-spacing: 0.04em; }
-
-    /* 컬러 칩 (카드 · 상세) */
-    .color-row { display: flex; gap: 5px; margin-top: 6px; align-items: center; flex-wrap: wrap; }
-    .color-chip {
-      width: 17px;
-      height: 17px;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      cursor: pointer;
-      padding: 0;
-    }
-    .color-chip span { display: block; width: 100%; height: 100%; }
-    .color-chip.selected { border-color: var(--ink); outline: 1px solid var(--ink); outline-offset: 1px; }
-    .color-count { font-size: 9px; letter-spacing: 0.1em; color: var(--muted); }
-    .card-img img.zoomable { cursor: zoom-in; }
-
-    /* ===== PRODUCT DETAIL SHEET ===== */
-    .sheet.detail { width: min(520px, 100%); max-height: 94vh; }
-    .detail-gallery { background: var(--stone); }
-    .detail-main { width: 100%; height: min(46vh, 440px); object-fit: contain; display: block; }
+    /* Detail Modal */
+    .detail-gallery { background: var(--surface); }
+    .detail-main { width: 100%; height: min(48vh, 440px); object-fit: contain; display: block; }
     .detail-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: #ffffff; }
     .detail-thumb {
       border: 1px solid var(--line);
-      background: var(--stone);
+      background: var(--surface);
       padding: 0;
       cursor: pointer;
-      font-family: inherit;
-      font-size: 9px;
-      letter-spacing: 0.12em;
+      font-size: 10px;
+      letter-spacing: 0.1em;
       color: var(--muted);
     }
-    .detail-thumb img { width: 100%; height: 58px; object-fit: cover; display: block; }
+    .detail-thumb img { width: 100%; height: 56px; object-fit: cover; display: block; }
     .detail-thumb span { display: block; padding: 5px 0; }
     .detail-thumb.active { border-color: var(--ink); color: var(--ink); }
-    .detail-block { padding: 16px 20px 20px; }
-    .detail-cat { font-size: 9.5px; letter-spacing: 0.22em; color: var(--gold); }
-    .detail-name {
-      font-family: 'Cormorant Garamond', 'Hahmlet', serif;
-      font-size: 21px;
-      font-weight: 600;
-      margin: 8px 0 4px;
-      line-height: 1.32;
-    }
-    .detail-en { font-size: 10px; letter-spacing: 0.15em; color: var(--muted); }
-    .detail-price { font-size: 17px; font-weight: 700; margin: 12px 0 0; }
-    .detail-spec { font-size: 11.5px; color: var(--muted); line-height: 1.6; margin-top: 7px; }
-    .detail-desc { font-size: 12.5px; line-height: 1.8; color: #3d3a36; margin: 16px 0 0; }
-    .detail-label { font-size: 9px; letter-spacing: 0.2em; color: var(--muted); margin: 18px 0 8px; }
+    .detail-block { padding: 18px 20px 22px; }
+    .detail-cat { font-size: 10px; letter-spacing: 0.18em; color: var(--muted); }
+    .detail-name { font-size: 18px; font-weight: 500; margin: 6px 0 3px; }
+    .detail-en { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+    .detail-price { font-size: 16px; font-weight: 600; margin-top: 10px; }
+    .detail-spec { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .detail-desc { font-size: 12.5px; line-height: 1.75; color: #3a3a3a; margin: 14px 0 0; }
+    .detail-label { font-size: 10px; letter-spacing: 0.16em; color: var(--muted); margin: 16px 0 8px; }
     .detail-colors { display: flex; gap: 8px; flex-wrap: wrap; }
     .detail-color {
       display: flex;
@@ -674,159 +670,212 @@
       background: #ffffff;
       padding: 6px 11px 6px 6px;
       cursor: pointer;
-      font-family: inherit;
       font-size: 11.5px;
-      color: var(--ink);
     }
-    .detail-color i { width: 15px; height: 15px; display: block; border: 1px solid rgba(17, 17, 17, 0.14); }
+    .detail-color i { width: 14px; height: 14px; display: block; border: 1px solid rgba(0,0,0,0.14); }
     .detail-color.active { border-color: var(--ink); }
     .detail-sizes { display: flex; gap: 6px; flex-wrap: wrap; }
     .detail-size {
       border: 1px solid var(--line);
       background: #ffffff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 11px;
-      letter-spacing: 0.08em;
       padding: 6px 14px;
+      font-size: 11px;
       cursor: pointer;
     }
-    .detail-size.selected { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+    .detail-size.selected { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    /* Form Fields (Admin & Checkout) */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .admin-stat {
+      background: var(--surface);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .notice-line { font-size: 11.5px; color: var(--muted); margin: 0 0 14px; }
+    .photo-box { display: flex; gap: 12px; align-items: center; }
+    .photo-thumb { width: 64px; height: 84px; object-fit: cover; background: var(--surface); border: 1px solid var(--line); }
+    .photo-note { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+    .admin-list { margin-top: 16px; }
+    .admin-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .admin-item img { width: 42px; height: 54px; object-fit: cover; }
+    .admin-item .meta { flex: 1; font-size: 12px; }
+    .del-btn { border: 1px solid var(--line); background: #ffffff; padding: 5px 10px; font-size: 11px; cursor: pointer; }
+    .co-summary { background: var(--surface); padding: 12px; margin-bottom: 14px; font-size: 12px; }
+    .co-row { display: flex; justify-content: space-between; padding: 3px 0; }
+    .co-row.total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; font-weight: 600; font-size: 13px; }
+    .pay-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pay-opt { display: flex; align-items: center; gap: 5px; border: 1px solid var(--line); padding: 7px 10px; font-size: 12px; cursor: pointer; }
+    .agree { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-top: 10px; }
+    .order-result { display: none; margin-top: 14px; padding: 14px; border: 1px solid var(--ink); background: var(--surface); }
+    .order-result.show { display: block; }
+    .rs-eyebrow { font-size: 10px; letter-spacing: 0.16em; color: var(--muted); }
+    .rs-no { font-size: 15px; font-weight: 600; margin: 4px 0; }
+    .rs-msg { font-size: 12px; line-height: 1.6; }
+    .rs-meta { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 18px;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 12px;
+      display: none;
+      z-index: 95;
+    }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="header">
-      <div class="head-top">
-        <div></div>
-        <div class="brand-center">
-          <h1 class="brand">MERVEIL</h1>
-          <div class="sub-origin">PARIS</div>
+  <header class="site-header">
+    <nav class="nav-left">
+      <a href="#collection" data-navcat="shop">SHOP</a>
+      <a href="#collection" data-navcat="all">COLLECTION</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">MENU</button>
+    <a href="#" class="brand-logo">MERVEIL</a>
+    <div class="nav-right">
+      <button class="nav-btn" id="searchOpenBtn" type="button">SEARCH</button>
+      <button class="nav-btn hide-sm" id="adminHeaderBtn" type="button">ADMIN</button>
+      <button class="nav-btn" id="openBagBtn" type="button">BAG (<span id="bagCount">0</span>)</button>
+    </div>
+  </header>
+
+  <div class="search-bar" id="searchBar">
+    <input type="search" id="searchInput" placeholder="상품명 또는 소재로 검색하세요 (예: 코듀로이, 니트, 캐시미어)" />
+    <button type="button" id="searchClearBtn">CLEAR</button>
+    <button type="button" id="searchCloseBtn">CLOSE</button>
+  </div>
+
+  <div class="mobile-nav-bg" id="mobileNavBg">
+    <div class="mobile-nav-panel">
+      <button type="button" id="mobileNavClose" style="align-self:flex-end;font-size:11px;">CLOSE</button>
+      <a href="#collection" data-navcat="shop">SHOP</a>
+      <a href="#collection" data-navcat="all">COLLECTION</a>
+      <a href="#lookbook">CURATED EDIT</a>
+      <a href="#about">ABOUT</a>
+      <button type="button" id="adminMobileBtn">ADMIN</button>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+    <!-- Full-Bleed Split Hero Slider -->
+    <section class="hero-slider" aria-label="Merveil Editorial Campaign">
+      <div class="hero-track" id="heroTrack">
+        <div class="hero-slide">
+          <img src="./model-coat.png" alt="Merveil Paris Coat Editorial" />
+          <img src="./model-skirt.png" alt="Merveil Paris Skirt Editorial" />
         </div>
-        <button class="bag-trigger" id="openBagBtn" type="button">BAG (<span id="bagCount">0</span>)</button>
-      </div>
-      <nav class="mast-nav">
-        <a href="#new">New</a>
-        <a href="#lookbook">Editorial</a>
-        <a href="#collection">Shop (30)</a>
-      </nav>
-    </header>
-
-    <section class="campaign-hero">
-      <img src="./model-coat.png" alt="MERVEIL Paris Editorial" />
-      <div class="campaign-caption">
-        <div class="eyebrow">2026 Winter Couture Edit · Paris</div>
-        <h2>정제된 파리지엔 실루엣,<br />시간을 건너는 블랙 &amp; 아이보리</h2>
-        <p>
-          1979년 파리 마레 지구의 아틀리에에서 출발한 메르벨의 시즌 기획전.
-          트위드 자켓과 캐시미어 코트, 실크 드레스가 만들어내는 우아한 착장 룩을 만나보세요.
-        </p>
-      </div>
-    </section>
-
-    <section class="launch-sec" id="new">
-      <div class="launch-head">
-        <div class="eyebrow">New Arrival · 2026 Winter</div>
-        <h2>코듀로이 와이드 카고 팬츠</h2>
-        <div class="en">CORDUROY WIDE CARGO PANTS · BEIGE / CHARCOAL / IVORY / INDIAN PINK</div>
-        <div class="launch-price">각 89,000원</div>
-      </div>
-      <div class="launch-gallery g4">
-        <button class="launch-shot" type="button" data-detail="MV-PT11" data-color="beige" aria-label="코듀로이 와이드 카고 팬츠 베이지 착장 화보 크게 보기">
-          <img src="./corduroy-cargo-beige.jpg" alt="코듀로이 와이드 카고 팬츠 베이지 착장 룩북" />
-          <span class="cap"><span>BEIGE</span><span>베이지</span></span>
-        </button>
-        <button class="launch-shot" type="button" data-detail="MV-PT12" data-color="charcoal" aria-label="코듀로이 와이드 카고 팬츠 차콜 착장 화보 크게 보기">
-          <img src="./corduroy-cargo-charcoal.jpg" alt="코듀로이 와이드 카고 팬츠 차콜 착장 룩북" />
-          <span class="cap"><span>CHARCOAL</span><span>차콜</span></span>
-        </button>
-        <button class="launch-shot" type="button" data-detail="MV-PT13" data-color="ivory" aria-label="코듀로이 와이드 카고 팬츠 아이보리 착장 화보 크게 보기">
-          <img src="./corduroy-cargo-ivory.jpg" alt="코듀로이 와이드 카고 팬츠 아이보리 착장 룩북" />
-          <span class="cap"><span>IVORY</span><span>아이보리</span></span>
-        </button>
-        <button class="launch-shot" type="button" data-detail="MV-PT14" data-color="pink" aria-label="코듀로이 와이드 카고 팬츠 인디핑크 착장 화보 크게 보기">
-          <img src="./corduroy-cargo-pink.jpg" alt="코듀로이 와이드 카고 팬츠 인디핑크 착장 룩북" />
-          <span class="cap"><span>INDIAN PINK</span><span>인디핑크</span></span>
-        </button>
-      </div>
-      <div class="launch-foot">
-        <button type="button" data-detail="MV-PT11" data-color="beige">4 COLORWAYS · FREE — 상세 보기</button>
-        <div class="note">골지 코튼 코듀로이 · 허리 전체 밴딩 + 스트링(메탈 팁) · 플랩 카고 포켓 · 밑단 조임 없는 일자 와이드</div>
-      </div>
-    </section>
-
-    <section class="launch-sec" id="new-knit">
-      <div class="launch-head">
-        <div class="eyebrow">New Arrival · 2026 Winter</div>
-        <h2>마레 스트라이프 하이넥 집업 니트</h2>
-        <div class="en">MARAIS STRIPE HIGH-NECK ZIP-UP KNIT</div>
-        <div class="launch-price">99,000원</div>
-      </div>
-      <div class="launch-gallery">
-        <button class="launch-shot" type="button" data-detail="MV-KN11" data-color="navy" aria-label="네이비 룩북 크게 보기">
-          <img src="./marais-navy-look.jpg" alt="마레 스트라이프 하이넥 집업 니트 네이비 룩북" />
-          <span class="cap"><span>NAVY</span><span>네이비</span></span>
-        </button>
-        <button class="launch-shot" type="button" data-detail="MV-KN11" data-color="ivory" aria-label="아이보리 룩북 크게 보기">
-          <img src="./marais-ivory-look.jpg" alt="마레 스트라이프 하이넥 집업 니트 아이보리 룩북" />
-          <span class="cap"><span>IVORY</span><span>아이보리</span></span>
-        </button>
-        <button class="launch-shot" type="button" data-detail="MV-KN11" data-color="pink" aria-label="그레이 핑크 룩북 크게 보기">
-          <img src="./marais-pink-look.jpg" alt="마레 스트라이프 하이넥 집업 니트 그레이 핑크 룩북" />
-          <span class="cap"><span>GREY PINK</span><span>그레이 핑크</span></span>
-        </button>
-      </div>
-      <div class="launch-foot">
-        <button type="button" data-detail="MV-KN11">3 COLORWAYS · FREE — 상세 보기</button>
-        <div class="note">헤어리 터치 울 블렌드 · 하이넥 칼라 · 투웨이 지퍼</div>
-      </div>
-    </section>
-
-    <section class="lookbook-sec" id="lookbook">
-      <div class="sec-title-row">
-        <h3>STYLED LOOKBOOK</h3>
-        <span>화보 속 착장 바로 담기</span>
-      </div>
-
-      <div class="look-block">
-        <div class="look-feature">
-          <img src="./model-skirt.png" alt="Merveil Look 01" />
-          <div class="look-feature-copy">
-            <div class="no">LOOK 01 · MARAIS CLASSIC</div>
-            <h4>리본 울 니트 &amp; H라인 울 스커트</h4>
-            <p>파리지엔 감성의 크림 리본 니트와 정교하게 떨어지는 H라인 울 미디 스커트를 매치해 절제된 우아함을 완성한 대표 착장입니다.</p>
-          </div>
+        <div class="hero-slide">
+          <img src="./marais-navy-look.jpg" alt="Marais Stripe High-Neck Zip-Up Knit Navy" />
+          <img src="./marais-ivory-look.jpg" alt="Marais Stripe High-Neck Zip-Up Knit Ivory" />
         </div>
-        <div class="styled-strip" id="look01Strip"></div>
+        <div class="hero-slide">
+          <img src="./corduroy-cargo-beige.jpg" alt="Corduroy Wide Cargo Pants Beige" />
+          <img src="./corduroy-cargo-ivory.jpg" alt="Corduroy Wide Cargo Pants Ivory" />
+        </div>
+        <div class="hero-slide">
+          <img src="./look.png" alt="Merveil Atelier Look" />
+          <img src="./hero.png" alt="Merveil Paris Collection" />
+        </div>
+      </div>
+      <div class="hero-dots" id="heroDots">
+        <button class="hero-dot active" type="button" data-slide="0" aria-label="슬라이드 1"></button>
+        <button class="hero-dot" type="button" data-slide="1" aria-label="슬라이드 2"></button>
+        <button class="hero-dot" type="button" data-slide="2" aria-label="슬라이드 3"></button>
+        <button class="hero-dot" type="button" data-slide="3" aria-label="슬라이드 4"></button>
       </div>
     </section>
 
-    <section class="catalog-sec" id="collection">
-      <div class="sec-title-row">
-        <h3>ALL COLLECTION</h3>
-        <span id="resultMeta">30 ITEMS</span>
-      </div>
+    <!-- Editorial Intro Strip -->
+    <section class="intro-strip">
+      <h1 class="intro-title">Autumn Winter 2026</h1>
+      <p class="intro-sub">The quiet luxury of Parisian silhouette, found in everyday moments.</p>
+    </section>
 
-      <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-cat="all">ALL (30)</button>
-        <button class="filter-btn" data-cat="shop">SHOP (15)</button>
-        <button class="filter-btn" data-cat="outer">JACKET &amp; COAT (7)</button>
-        <button class="filter-btn" data-cat="dress">DRESS (6)</button>
-        <button class="filter-btn" data-cat="knit">KNIT &amp; TOP (6)</button>
-        <button class="filter-btn" data-cat="bottom">SKIRT &amp; PANTS (6)</button>
-        <button class="filter-btn" data-cat="acc">HAT &amp; SCARF (5)</button>
+    <!-- Minimal 4-Column Product Grid -->
+    <section class="collection-sec" id="collection">
+      <div class="filter-row">
+        <div class="filter-tabs" id="filterBar">
+          <button class="filter-btn active" data-cat="all">ALL (30)</button>
+          <button class="filter-btn" data-cat="shop">SHOP (15)</button>
+          <button class="filter-btn" data-cat="outer">JACKET &amp; COAT (7)</button>
+          <button class="filter-btn" data-cat="dress">DRESS (6)</button>
+          <button class="filter-btn" data-cat="knit">KNIT &amp; TOP (6)</button>
+          <button class="filter-btn" data-cat="bottom">SKIRT &amp; PANTS (6)</button>
+          <button class="filter-btn" data-cat="acc">HAT &amp; SCARF (5)</button>
+        </div>
+        <span class="result-meta" id="resultMeta">30 ITEMS</span>
       </div>
-
       <div class="collection-grid" id="productGrid"></div>
     </section>
 
-    <footer>
-      MERVEIL · PARIS · ALL RIGHTS RESERVED
-      <br />
-      <button class="foot-admin" id="adminOpenBtn" type="button">상품 관리 (ADMIN)</button>
-    </footer>
+    <!-- Asymmetric Split Showcase (Left Large + Right 2x2) -->
+    <section class="split-showcase" id="lookbook">
+      <div class="showcase-feature">
+        <img src="./model-pants.png" alt="Merveil Paris Curated Look" />
+      </div>
+      <div class="showcase-grid" id="showcaseGrid"></div>
+    </section>
+
+    <!-- Full Editorial Banner -->
+    <section class="editorial-banner">
+      <img src="./look.png" alt="Merveil Atelier Campaign" />
+    </section>
+
+    <!-- Brand Story (ABOUT — 1979 스토리 문단 1곳 유지) -->
+    <section class="about-sec" id="about">
+      <div class="about-eyebrow">PARIS · ATELIER</div>
+      <h2>정제된 파리지엔 실루엣,<br />시간을 건너는 블랙 &amp; 아이보리</h2>
+      <p>
+        1979년 파리 마레 지구의 아틀리에에서 출발한 메르벨의 시즌 기획전.
+        절제된 선과 부드러운 소재가 어우러진 매일의 파리지엔 워드로브를 제안합니다.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-left">
+      <a href="#collection">Shop</a>
+      <a href="#about">About</a>
+    </div>
+    <div class="foot-center">
+      <span>© MERVEIL. PARIS.</span>
+      <button class="foot-btn" id="infoToggleBtn" type="button">Info +</button>
+    </div>
+    <div class="foot-right">
+      <button class="foot-btn" id="adminOpenBtn" type="button">Admin</button>
+      <a href="#about">Help Desk</a>
+    </div>
+  </footer>
+  <div class="foot-info-box" id="footInfoBox">
+    MERVEIL · PARIS · 매일의 파리지엔 워드로브 · 공식 온라인 쇼룸 (merveil.kr)
   </div>
 
+  <!-- Shopping Bag Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <div class="drawer">
       <div class="drawer-head">
@@ -845,8 +894,8 @@
   </div>
   <div class="toast" id="toast"></div>
 
-  <!-- 상품 등록 / 관리 (ADMIN) -->
-  <div class="modal-bg bottom" id="adminBg">
+  <!-- Admin Modal -->
+  <div class="modal-bg" id="adminBg">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
       <div class="sheet-head">
         <div>
@@ -916,8 +965,8 @@
     </div>
   </div>
 
-  <!-- 주문서 / 결제 준비 -->
-  <div class="modal-bg bottom" id="checkoutBg">
+  <!-- Checkout Modal -->
+  <div class="modal-bg" id="checkoutBg">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="coTitle">
       <div class="sheet-head">
         <div>
@@ -968,9 +1017,9 @@
     </div>
   </div>
 
-  <!-- 상품 상세 (컬러 · 룩북/제품컷 갤러리) -->
-  <div class="modal-bg bottom" id="detailBg">
-    <div class="sheet detail" role="dialog" aria-modal="true" aria-labelledby="dtName">
+  <!-- Product Detail Modal -->
+  <div class="modal-bg" id="detailBg">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dtName">
       <div class="sheet-head">
         <div>
           <h3>MERVEIL</h3>
@@ -987,10 +1036,6 @@
   </div>
 
   <script>
-    /* PG 연동 설정 — 결제사 심사·가맹점 연동이 끝나면 ready를 true로 바꾸고
-       merchantId(포트원 storeId, 토스 clientKey)만 채우면 결제하기가 실제 결제창으로 이어집니다.
-       포트원: head에 https://cdn.portone.io/v2/browser-sdk.js 스크립트를 넣고 storeId·channelKey 입력
-       토스: head에 https://js.tosspayments.com/v2/standard 스크립트를 넣고 clientKey 입력 */
     window.PG_CONFIG = { provider: 'portone_or_tosspayments', merchantId: '', ready: false };
 
     const BASE_PRODUCTS = [
@@ -1253,16 +1298,9 @@
     }
     let customProducts = loadCustomProducts();
 
-    /* ===== 예시 상품 자동 차감 =====
-       실제 등록 상품 R개 = 기본 코드의 isExample:false 상품 + ADMIN에서 등록한 상품
-       → 예시 상품은 (30 - R)개만 노출하고, ex 번호가 큰 예시부터 자동으로 빠집니다.
-       실제 상품이 30개가 되면 예시는 0개가 되어 사이트에는 실물 상품만 남습니다.
-       앞으로 실제 상품을 추가할 때는 isExample: false 로 넣으면 이 규칙이 그대로 적용됩니다. */
     const DISPLAY_TARGET = 30;
     const REAL_BASE = BASE_PRODUCTS.filter(p => !p.isExample);
-    const EXAMPLE_BASE = BASE_PRODUCTS.filter(p => p.isExample)
-      .slice()
-      .sort((a, b) => (a.ex || 0) - (b.ex || 0));
+    const EXAMPLE_BASE = BASE_PRODUCTS.filter(p => p.isExample).slice().sort((a, b) => (a.ex || 0) - (b.ex || 0));
 
     function exampleQuota(realCount) {
       return Math.min(EXAMPLE_BASE.length, Math.max(0, DISPLAY_TARGET - realCount));
@@ -1276,10 +1314,10 @@
     }
 
     let PRODUCTS = buildProducts();
+    const state = { cat: 'all', query: '', selectedSizes: {}, selectedColors: {}, wishes: new Set(), bag: [] };
 
-    const state = { cat: 'all', selectedSizes: {}, selectedColors: {}, wishes: new Set(), bag: [] };
     const grid = document.getElementById('productGrid');
-    const look01Strip = document.getElementById('look01Strip');
+    const showcaseGrid = document.getElementById('showcaseGrid');
     const resultMeta = document.getElementById('resultMeta');
     const bagCount = document.getElementById('bagCount');
     const bagItemsEl = document.getElementById('bagItems');
@@ -1296,66 +1334,84 @@
     function fmt(n) { return n.toLocaleString('ko-KR') + '원'; }
     function productColors(p) { return (p && p.colors && p.colors.length) ? p.colors : null; }
 
-    function renderStyledStrip() {
-      const picks = ['MV-CT01', 'MV-KN01', 'MV-SK01'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-      look01Strip.innerHTML = picks.map(p => `
-        <div class="mini-prod">
-          <img src="${p.img}" alt="${p.name}" />
-          <div class="m-brand">MERVEIL</div>
-          <div class="m-name">${p.name}</div>
-          <div class="m-price">${fmt(p.price)}</div>
-          <button type="button" data-quick="${p.id}">장바구니 담기</button>
-        </div>
+    /* Hero Slider */
+    const heroTrack = document.getElementById('heroTrack');
+    const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+    let heroIdx = 0;
+    function setHeroSlide(i) {
+      heroIdx = (i + heroDots.length) % heroDots.length;
+      heroTrack.style.transform = 'translateX(-' + (heroIdx * 100) + '%)';
+      heroDots.forEach((d, idx) => d.classList.toggle('active', idx === heroIdx));
+    }
+    heroDots.forEach(d => d.addEventListener('click', () => setHeroSlide(Number(d.dataset.slide))));
+    setInterval(() => setHeroSlide(heroIdx + 1), 5000);
+
+    /* Asymmetric 2x2 Showcase */
+    function renderShowcase() {
+      const picks = ['MV-KN11', 'MV-PT11', 'MV-PT17', 'MV-PT23'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      showcaseGrid.innerHTML = picks.map(p => `
+        <article class="mini-card" data-detail="${esc(p.id)}">
+          <img src="${esc(p.img)}" alt="${esc(p.name)}" />
+          <div class="mini-card-info">
+            <span>${esc(p.name)}</span>
+            <span>${fmt(p.price)}</span>
+          </div>
+        </article>
       `).join('');
     }
 
-    /* SHOP 카테고리 = 실제 판매 등록 상품만 (브랜드 무드용 예시 상품 제외) */
     const SHOP_CAT = 'shop';
     function forSale(p) { return !p.isExample; }
     function productsFor(cat) {
-      if (cat === 'all') return PRODUCTS;
-      if (cat === SHOP_CAT) return PRODUCTS.filter(forSale);
-      return PRODUCTS.filter(p => p.cat === cat);
+      let base = PRODUCTS;
+      if (cat === SHOP_CAT) base = PRODUCTS.filter(forSale);
+      else if (cat !== 'all') base = PRODUCTS.filter(p => p.cat === cat);
+      if (state.query) {
+        const q = state.query.toLowerCase();
+        base = base.filter(p =>
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.nameEn || '').toLowerCase().includes(q) ||
+          (p.spec || '').toLowerCase().includes(q)
+        );
+      }
+      return base;
     }
 
     function syncFilterCounts() {
       document.querySelectorAll('.filter-btn').forEach(b => {
         const cat = b.dataset.cat;
-        const n = productsFor(cat).length;
+        const n = cat === 'all' ? PRODUCTS.length : (cat === SHOP_CAT ? PRODUCTS.filter(forSale).length : PRODUCTS.filter(p => p.cat === cat).length);
         const label = cat === 'all' ? 'ALL' : (cat === SHOP_CAT ? 'SHOP' : CAT_META[cat].label);
         b.textContent = label + ' (' + n + ')';
+        b.classList.toggle('active', cat === state.cat);
       });
-      const link = document.querySelector('.mast-nav a[href="#collection"]');
-      if (link) link.textContent = 'Shop (' + PRODUCTS.length + ')';
     }
 
     function renderProducts() {
       syncFilterCounts();
       const list = productsFor(state.cat);
-      resultMeta.textContent = `${list.length} ITEMS`;
+      resultMeta.textContent = list.length + ' ITEMS';
+      if (!list.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#767676;padding:48px 0;">검색 조건에 맞는 상품이 없습니다.</p>';
+        return;
+      }
       grid.innerHTML = list.map(p => {
-        const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['FREE'];
-        const curSize = state.selectedSizes[p.id] || sizes[0];
         const wished = state.wishes.has(p.id);
         const cols = productColors(p);
         const curColor = cols ? (cols.find(c => c.key === state.selectedColors[p.id]) || cols[0]) : null;
         const cardImg = curColor ? curColor.look : p.img;
         return `
-          <article class="card">
+          <article class="card" data-detail="${esc(p.id)}"${curColor ? ` data-color="${esc(curColor.key)}"` : ''}>
             <div class="card-img">
-              <img class="zoomable" src="${esc(cardImg)}" alt="${esc(p.name)}${curColor ? ' ' + esc(curColor.name) : ''}" data-detail="${esc(p.id)}"${curColor ? ` data-color="${esc(curColor.key)}"` : ''} />
-              <button type="button" class="wish-float ${wished ? 'saved' : ''}" data-wish="${esc(p.id)}">${wished ? '♥' : '♡'}</button>
+              <img src="${esc(cardImg)}" alt="${esc(p.name)}" />
+              <button type="button" class="wish-float ${wished ? 'saved' : ''}" data-wish="${esc(p.id)}" aria-label="관심 상품">${wished ? '♥' : '♡'}</button>
             </div>
-            <div class="card-body">
-              <div class="card-brand-row"><span>MERVEIL</span><span>${esc(p.id)}</span></div>
-              <h3 class="card-title">${esc(p.name)}</h3>
-              <div class="card-price">${fmt(p.price)}</div>
-              ${p.badge ? `<div class="tag-row"><span class="tag-pill hot">${esc(p.badge)}</span><span class="tag-pill">${esc(String(p.spec || '').split('·')[0].trim())}</span></div>` : ''}
-              ${cols ? `<div class="color-row">${cols.map(c => `<button type="button" class="color-chip ${c.key === curColor.key ? 'selected' : ''}" data-color="${esc(c.key)}" data-id="${esc(p.id)}" title="${esc(c.name)}" aria-label="${esc(c.name)}"><span style="background:${esc(c.swatch)}"></span></button>`).join('')}<span class="color-count">${cols.length} COLORS</span></div>` : ''}
-              <div class="size-row">
-                ${sizes.map(s => `<button type="button" class="size-chip ${s === curSize ? 'selected' : ''}" data-size="${esc(s)}" data-id="${esc(p.id)}">${esc(s)}</button>`).join('')}
+            <div class="card-meta">
+              <div class="card-title-row">
+                <h3 class="card-title">${esc(p.name)}</h3>
+                <span class="card-price">${fmt(p.price)}</span>
               </div>
-              <button type="button" class="add-btn" data-add="${esc(p.id)}">장바구니 담기</button>
+              ${cols && cols.length > 1 ? `<div class="card-swatches">${cols.map(c => `<button type="button" class="swatch-dot ${c.key === curColor.key ? 'selected' : ''}" data-color="${esc(c.key)}" data-id="${esc(p.id)}" style="background:${esc(c.swatch)}" title="${esc(c.name)}" aria-label="${esc(c.name)}"></button>`).join('')}</div>` : ''}
             </div>
           </article>
         `;
@@ -1376,7 +1432,7 @@
     function renderBag() {
       bagCount.textContent = state.bag.reduce((s, i) => s + i.qty, 0);
       if (!state.bag.length) {
-        bagItemsEl.innerHTML = '<p style="color:#76726c;font-size:13px;text-align:center;padding:36px 0;">장바구니가 비어 있습니다.</p>';
+        bagItemsEl.innerHTML = '<p style="color:#767676;font-size:13px;text-align:center;padding:36px 0;">장바구니가 비어 있습니다.</p>';
         bagTotalEl.textContent = '0원';
         return;
       }
@@ -1386,8 +1442,8 @@
         return `
           <div class="bag-item">
             <div>
-              <div style="font-size:13px;font-weight:600;">${esc(item.name)}</div>
-              <div style="font-size:11.5px;color:#76726c;">옵션: ${esc([item.size, item.color].filter(Boolean).join(' · '))} · ${fmt(item.price)}</div>
+              <div style="font-size:13px;font-weight:500;">${esc(item.name)}</div>
+              <div style="font-size:11.5px;color:#767676;">옵션: ${esc([item.size, item.color].filter(Boolean).join(' · '))} · ${fmt(item.price)}</div>
             </div>
             <div class="qty-box">
               <button class="qty-btn" type="button" data-qty="${idx}" data-delta="-1">-</button>
@@ -1400,41 +1456,64 @@
       bagTotalEl.textContent = fmt(total);
     }
 
+    /* Events */
     document.getElementById('filterBar').addEventListener('click', e => {
       const btn = e.target.closest('.filter-btn');
       if (!btn) return;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
       state.cat = btn.dataset.cat;
       renderProducts();
     });
 
-    look01Strip.addEventListener('click', e => {
-      const q = e.target.closest('[data-quick]');
-      if (!q) return;
-      const p = PRODUCTS.find(x => x.id === q.dataset.quick);
-      addToBag(p, p.sizes[0]);
-    });
+    document.querySelectorAll('[data-navcat]').forEach(a => a.addEventListener('click', () => {
+      state.cat = a.dataset.navcat;
+      renderProducts();
+      document.getElementById('mobileNavBg').classList.remove('open');
+    }));
 
     grid.addEventListener('click', e => {
-      const colorBtn = e.target.closest('.color-chip');
-      if (colorBtn) { state.selectedColors[colorBtn.dataset.id] = colorBtn.dataset.color; renderProducts(); return; }
-      const sizeBtn = e.target.closest('.size-chip');
-      if (sizeBtn) { state.selectedSizes[sizeBtn.dataset.id] = sizeBtn.dataset.size; renderProducts(); return; }
-      const wishBtn = e.target.closest('.wish-float');
-      if (wishBtn) {
-        const id = wishBtn.dataset.wish;
-        if (state.wishes.has(id)) state.wishes.delete(id); else state.wishes.add(id);
+      const swatch = e.target.closest('.swatch-dot');
+      if (swatch) {
+        e.stopPropagation();
+        state.selectedColors[swatch.dataset.id] = swatch.dataset.color;
         renderProducts();
         return;
       }
-      const addBtn = e.target.closest('.add-btn');
-      if (addBtn) {
-        const p = PRODUCTS.find(x => x.id === addBtn.dataset.add);
-        addToBag(p, state.selectedSizes[p.id] || p.sizes[0], state.selectedColors[p.id]);
+      const wishBtn = e.target.closest('.wish-float');
+      if (wishBtn) {
+        e.stopPropagation();
+        const id = wishBtn.dataset.wish;
+        if (state.wishes.has(id)) state.wishes.delete(id); else state.wishes.add(id);
+        renderProducts();
       }
     });
 
+    /* Search */
+    const searchBar = document.getElementById('searchBar');
+    const searchInput = document.getElementById('searchInput');
+    document.getElementById('searchOpenBtn').addEventListener('click', () => {
+      searchBar.classList.toggle('open');
+      if (searchBar.classList.contains('open')) searchInput.focus();
+    });
+    document.getElementById('searchCloseBtn').addEventListener('click', () => searchBar.classList.remove('open'));
+    document.getElementById('searchClearBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      state.query = '';
+      renderProducts();
+    });
+    searchInput.addEventListener('input', () => {
+      state.query = searchInput.value.trim();
+      renderProducts();
+      document.getElementById('collection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    /* Mobile Nav & Footer Info */
+    const mobileNavBg = document.getElementById('mobileNavBg');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileNavBg.classList.add('open'));
+    document.getElementById('mobileNavClose').addEventListener('click', () => mobileNavBg.classList.remove('open'));
+    mobileNavBg.addEventListener('click', e => { if (e.target === mobileNavBg) mobileNavBg.classList.remove('open'); });
+    document.getElementById('infoToggleBtn').addEventListener('click', () => document.getElementById('footInfoBox').classList.toggle('open'));
+
+    /* Bag */
     bagItemsEl.addEventListener('click', e => {
       const qBtn = e.target.closest('.qty-btn');
       if (!qBtn) return;
@@ -1443,57 +1522,44 @@
       if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
       renderBag();
     });
-
     document.getElementById('openBagBtn').addEventListener('click', () => drawer.classList.add('open'));
     document.getElementById('closeBagBtn').addEventListener('click', () => drawer.classList.remove('open'));
     drawer.addEventListener('click', e => { if (e.target === drawer) drawer.classList.remove('open'); });
-    /* ===== ADMIN : 상품 등록 / 삭제 / JSON 내보내기 ===== */
+
+    /* Admin */
     const adminBg = document.getElementById('adminBg');
     const adminListEl = document.getElementById('adminList');
     const adminStatsEl = document.getElementById('adminStats');
     let pendingPhoto = '';
 
-    /* 관리자 패널 상단 상태줄 — 고객 화면에는 보이지 않습니다. */
     function updateAdminStats() {
       if (!adminStatsEl) return;
       const real = customProducts.length + REAL_BASE.length;
       const shown = exampleQuota(real);
-      const over = real >= DISPLAY_TARGET;
-      adminStatsEl.innerHTML =
-        '<span class="as-main">실제 등록 <b>' + real + '</b>개 · 예시 <b>' + shown + '</b>개 표시 중</span>' +
-        '<span class="as-sub">' + (over ? '예시 종료 — 실물 상품만 노출됩니다' : '30개 도달 시 예시 자동 종료') + '</span>';
+      adminStatsEl.innerHTML = '<span>실제 등록 <b>' + real + '</b>개 · 예시 <b>' + shown + '</b>개 표시 중</span><span>' + (real >= DISPLAY_TARGET ? '예시 종료' : '30개 도달 시 예시 자동 종료') + '</span>';
     }
-
     function refreshAdminThumb() {
       const cat = document.getElementById('admCat').value;
       document.getElementById('admThumb').src = pendingPhoto || CAT_META[cat].fallback;
     }
-
     function renderAdminList() {
       updateAdminStats();
       if (!customProducts.length) {
-        adminListEl.innerHTML = '<p class="admin-empty">아직 등록한 상품이 없습니다. 위에서 첫 상품을 등록해 보세요.</p>';
+        adminListEl.innerHTML = '<p style="font-size:12px;color:#767676;">아직 등록한 상품이 없습니다.</p>';
         return;
       }
       adminListEl.innerHTML = customProducts.map(p => `
         <div class="admin-item">
           <img src="${esc(p.img)}" alt="" />
-          <div class="meta">
-            <div class="nm">${esc(p.name)}</div>
-            <div class="dt">${esc(p.catLabel)} · ${fmt(p.price)} · ${esc((p.sizes || []).join(' / '))}</div>
-          </div>
+          <div class="meta"><div>${esc(p.name)}</div><div style="color:#767676;">${esc(p.catLabel)} · ${fmt(p.price)}</div></div>
           <button class="del-btn" type="button" data-del="${esc(p.id)}">삭제</button>
         </div>
       `).join('');
     }
-
-    function openAdmin() {
-      renderAdminList();
-      refreshAdminThumb();
-      adminBg.classList.add('open');
-    }
-
+    function openAdmin() { renderAdminList(); refreshAdminThumb(); adminBg.classList.add('open'); mobileNavBg.classList.remove('open'); }
     document.getElementById('adminOpenBtn').addEventListener('click', openAdmin);
+    document.getElementById('adminHeaderBtn').addEventListener('click', openAdmin);
+    document.getElementById('adminMobileBtn').addEventListener('click', openAdmin);
     document.getElementById('adminCloseBtn').addEventListener('click', () => adminBg.classList.remove('open'));
     adminBg.addEventListener('click', e => { if (e.target === adminBg) adminBg.classList.remove('open'); });
     document.getElementById('admCat').addEventListener('change', refreshAdminThumb);
@@ -1501,36 +1567,22 @@
     document.getElementById('admPhoto').addEventListener('change', e => {
       const file = e.target.files && e.target.files[0];
       if (!file) { pendingPhoto = ''; refreshAdminThumb(); return; }
-      if (!/^image\//.test(file.type)) { showToast('이미지 파일만 등록할 수 있습니다.'); e.target.value = ''; return; }
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
           const maxW = 800;
-          const srcW = img.naturalWidth || img.width || maxW;
-          const srcH = img.naturalHeight || img.height || maxW;
-          const scale = Math.min(1, maxW / srcW);
-          const w = Math.max(1, Math.round(srcW * scale));
-          const h = Math.max(1, Math.round(srcH * scale));
+          const scale = Math.min(1, maxW / (img.naturalWidth || maxW));
+          const w = Math.max(1, Math.round((img.naturalWidth || maxW) * scale));
+          const h = Math.max(1, Math.round((img.naturalHeight || maxW) * scale));
           const cv = document.createElement('canvas');
           cv.width = w; cv.height = h;
-          const ctx = cv.getContext('2d');
-          ctx.fillStyle = '#f5f3ef';
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          let q = 0.72;
-          pendingPhoto = cv.toDataURL('image/jpeg', q);
-          while (pendingPhoto.length > 420000 && q > 0.36) {
-            q = Math.round((q - 0.1) * 100) / 100;
-            pendingPhoto = cv.toDataURL('image/jpeg', q);
-          }
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          pendingPhoto = cv.toDataURL('image/jpeg', 0.72);
           refreshAdminThumb();
-          showToast('사진 준비 완료 (' + w + '×' + h + 'px · JPEG)');
         };
-        img.onerror = () => { pendingPhoto = ''; refreshAdminThumb(); showToast('사진을 읽지 못했습니다. 다른 사진을 선택해 주세요.'); };
         img.src = String(reader.result);
       };
-      reader.onerror = () => showToast('사진을 읽지 못했습니다.');
       reader.readAsDataURL(file);
     });
 
@@ -1539,250 +1591,86 @@
       const name = document.getElementById('admName').value.trim();
       const price = parseInt(document.getElementById('admPrice').value, 10);
       const cat = document.getElementById('admCat').value;
-      if (!name) return showToast('상품명을 입력해 주세요.');
-      if (!Number.isFinite(price) || price <= 0) return showToast('가격을 원 단위로 입력해 주세요.');
+      if (!name || !Number.isFinite(price) || price <= 0) return showToast('상품명과 가격을 확인해 주세요.');
       const sizes = document.getElementById('admSizes').value.split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
       const product = {
         id: 'MV-NEW-' + Date.now().toString(36).toUpperCase(),
-        cat: cat,
-        catLabel: CAT_META[cat].label,
-        badge: document.getElementById('admBadge').value,
-        name: name,
-        price: price,
-        img: pendingPhoto || CAT_META[cat].fallback,
+        cat, catLabel: CAT_META[cat].label, badge: document.getElementById('admBadge').value,
+        name, price, img: pendingPhoto || CAT_META[cat].fallback,
         spec: document.getElementById('admSpec').value.trim() || '소재 정보 없음',
-        sizes: sizes.length ? sizes : ['FREE'],
-        custom: true,
-        createdAt: new Date().toISOString()
+        sizes: sizes.length ? sizes : ['FREE'], custom: true, createdAt: new Date().toISOString()
       };
       const next = [product].concat(customProducts);
       if (!saveCustomProducts(next)) return;
-      customProducts = next;
-      PRODUCTS = buildProducts();
-      state.selectedSizes[product.id] = product.sizes[0];
-      renderProducts();
-      renderAdminList();
-      document.getElementById('adminForm').reset();
-      pendingPhoto = '';
-      refreshAdminThumb();
+      customProducts = next; PRODUCTS = buildProducts();
+      renderProducts(); renderAdminList();
+      document.getElementById('adminForm').reset(); pendingPhoto = ''; refreshAdminThumb();
       adminBg.classList.remove('open');
-      showToast('등록 완료 — 목록 맨 앞에 추가했습니다.');
-      const sec = document.getElementById('collection');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('등록 완료');
     });
 
     adminListEl.addEventListener('click', e => {
       const btn = e.target.closest('[data-del]');
       if (!btn) return;
-      if (btn.dataset.armed !== '1') {
-        btn.dataset.armed = '1';
-        btn.textContent = '한 번 더';
-        setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = '0'; btn.textContent = '삭제'; } }, 6000);
-        return;
-      }
+      if (btn.dataset.armed !== '1') { btn.dataset.armed = '1'; btn.textContent = '한 번 더'; return; }
       const id = btn.dataset.del;
       const next = customProducts.filter(p => p.id !== id);
       if (!saveCustomProducts(next)) return;
-      customProducts = next;
-      PRODUCTS = buildProducts();
+      customProducts = next; PRODUCTS = buildProducts();
       state.bag = state.bag.filter(i => i.id !== id);
-      renderProducts();
-      renderBag();
-      renderAdminList();
-      showToast('상품을 삭제했습니다.');
+      renderProducts(); renderBag(); renderAdminList();
+      showToast('삭제했습니다.');
     });
 
     document.getElementById('adminExportBtn').addEventListener('click', () => {
-      const payload = {
-        brand: 'MERVEIL',
-        site: 'https://merveil.kr/',
-        exportedAt: new Date().toISOString(),
-        note: 'ADMIN에서 등록한 상품 데이터입니다. 이 JSON을 그대로 넘기면 전 고객 공개 목록에 반영할 수 있습니다.',
-        count: customProducts.length,
-        products: customProducts
-      };
-      try {
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        const today = new Date();
-        const pad = n => String(n).padStart(2, '0');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'merveil-products-' + today.getFullYear() + pad(today.getMonth() + 1) + pad(today.getDate()) + '.json';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-        showToast('JSON 내보내기 완료 (' + customProducts.length + '개)');
-      } catch (err) {
-        showToast('내보내기에 실패했습니다. 브라우저 다운로드를 확인해 주세요.');
-      }
+      const blob = new Blob([JSON.stringify({ brand: 'MERVEIL', site: 'https://merveil.kr/', exportedAt: new Date().toISOString(), count: customProducts.length, products: customProducts }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'merveil-products.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
     });
 
-    /* ===== CHECKOUT : 주문서 / 결제 준비 ===== */
+    /* Checkout */
     const checkoutBg = document.getElementById('checkoutBg');
     const coSummaryEl = document.getElementById('coSummary');
     const coTotalEl = document.getElementById('coTotal');
     const coResultEl = document.getElementById('coResult');
     const coPayBtn = document.getElementById('coPayBtn');
-    const coSheetBody = checkoutBg.querySelector('.sheet-body');
     let lastOrder = null;
-
-    function cartAmount() { return state.bag.reduce((sum, i) => sum + i.price * i.qty, 0); }
-
-    function renderCheckoutSummary() {
-      const rows = state.bag.map(i =>
-        `<div class="co-row muted"><span>${esc(i.name)}${i.color ? ' · ' + esc(i.color) : ''} · ${esc(i.size)} × ${i.qty}</span><span>${fmt(i.price * i.qty)}</span></div>`
-      ).join('');
-      const total = cartAmount();
-      coSummaryEl.innerHTML = rows +
-        '<div class="co-row muted"><span>배송비</span><span>무료</span></div>' +
-        '<div class="co-row total"><span>최종 결제 금액</span><span>' + fmt(total) + '</span></div>';
-      coTotalEl.textContent = fmt(total);
-    }
-
+    function cartAmount() { return state.bag.reduce((s, i) => s + i.price * i.qty, 0); }
     function openCheckout() {
       if (!state.bag.length) return showToast('먼저 상품을 담아 주세요.');
-      lastOrder = null;
-      coResultEl.classList.remove('show');
-      coResultEl.innerHTML = '';
-      coPayBtn.disabled = false;
-      coPayBtn.textContent = '결제하기';
-      renderCheckoutSummary();
-      drawer.classList.remove('open');
-      checkoutBg.classList.add('open');
-      coSheetBody.scrollTop = 0;
+      lastOrder = null; coResultEl.classList.remove('show'); coPayBtn.disabled = false; coPayBtn.textContent = '결제하기';
+      const total = cartAmount();
+      coSummaryEl.innerHTML = state.bag.map(i => `<div class="co-row"><span>${esc(i.name)} · ${esc(i.size)} × ${i.qty}</span><span>${fmt(i.price * i.qty)}</span></div>`).join('') + `<div class="co-row total"><span>최종 결제 금액</span><span>${fmt(total)}</span></div>`;
+      coTotalEl.textContent = fmt(total);
+      drawer.classList.remove('open'); checkoutBg.classList.add('open');
     }
-
-    function closeCheckout() { checkoutBg.classList.remove('open'); }
-
     document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
-    document.getElementById('coCloseBtn').addEventListener('click', closeCheckout);
-    checkoutBg.addEventListener('click', e => { if (e.target === checkoutBg) closeCheckout(); });
-
-    document.getElementById('coPhone').addEventListener('input', e => {
-      const d = digits(e.target.value).slice(0, 11);
-      let out = d;
-      if (d.length > 7) out = d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
-      else if (d.length > 3) out = d.slice(0, 3) + '-' + d.slice(3);
-      e.target.value = out;
-    });
-
-    function checkoutPayload() {
+    document.getElementById('coCloseBtn').addEventListener('click', () => checkoutBg.classList.remove('open'));
+    checkoutBg.addEventListener('click', e => { if (e.target === checkoutBg) checkoutBg.classList.remove('open'); });
+    coPayBtn.addEventListener('click', () => {
+      if (lastOrder) return;
       const name = document.getElementById('coName').value.trim();
       const phone = digits(document.getElementById('coPhone').value);
       const address = document.getElementById('coAddr').value.trim();
-      const agree = document.getElementById('coAgree').checked;
-      if (!name) { showToast('수령인 성함을 입력해 주세요.'); return null; }
-      if (!/^01[016789][0-9]{7,8}$/.test(phone)) { showToast('연락처를 010-0000-0000 형식으로 입력해 주세요.'); return null; }
-      if (address.length < 5) { showToast('배송지 주소를 입력해 주세요.'); return null; }
-      if (!agree) { showToast('구매 조건 확인 및 결제 진행에 동의해 주세요.'); return null; }
-      const methodEl = document.querySelector('input[name="coPayMethod"]:checked');
-      const method = methodEl ? methodEl.value : 'card';
-      return {
-        name: name,
-        phone: phone.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3'),
-        address: address,
-        addressDetail: document.getElementById('coAddrDetail').value.trim(),
-        memo: document.getElementById('coMemo').value.trim(),
-        method: method,
-        methodLabel: { card: '신용/체크카드', transfer: '계좌이체', easy: '카카오페이/네이버페이' }[method]
-      };
-    }
-
-    function makeOrderNo(prefix) {
-      const d = new Date();
-      const p = n => String(n).padStart(2, '0');
-      return prefix + '-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
-    }
-
-    function saveOrder(order) {
-      try {
-        const raw = localStorage.getItem(STORE.orders);
-        const list = raw ? JSON.parse(raw) : [];
-        const arr = Array.isArray(list) ? list : [];
-        arr.unshift(order);
-        localStorage.setItem(STORE.orders, JSON.stringify(arr.slice(0, 30)));
-      } catch (e) { /* 저장에 실패해도 주문번호는 화면에 남긴다 */ }
-    }
-
-    function launchPG(order) {
-      const cfg = window.PG_CONFIG || {};
-      const storeId = cfg.storeId || cfg.merchantId;
-      const orderName = order.items.map(i => i.name).join(', ').slice(0, 90);
-      if (window.PortOne && typeof window.PortOne.requestPayment === 'function' && storeId) {
-        window.PortOne.requestPayment({
-          storeId: storeId,
-          channelKey: cfg.channelKey,
-          paymentId: order.orderNo,
-          orderName: orderName,
-          totalAmount: order.amount,
-          currency: 'CURRENCY_KRW',
-          payMethod: order.method === 'transfer' ? 'TRANSFER' : (order.method === 'easy' ? 'EASY_PAY' : 'CARD'),
-          customer: { fullName: order.name, phoneNumber: order.phone }
-        }).then(res => {
-          if (res && res.code) showToast('결제가 완료되지 않았습니다: ' + (res.message || res.code));
-          else showToast('결제창 응답을 확인해 주세요.');
-        }).catch(() => showToast('결제창을 여는 중 문제가 발생했습니다.'));
-        return;
+      if (!name || phone.length < 10 || address.length < 5 || !document.getElementById('coAgree').checked) {
+        return showToast('수령인 정보와 동의를 확인해 주세요.');
       }
-      if (window.TossPayments && cfg.clientKey) {
-        const toss = window.TossPayments(cfg.clientKey);
-        toss.requestPayment(order.method === 'card' ? '카드' : (order.method === 'transfer' ? '계좌이체' : '카카오페이'), {
-          amount: order.amount,
-          orderId: order.orderNo,
-          orderName: orderName,
-          customerName: order.name,
-          successUrl: location.origin + location.pathname + '?paid=1',
-          failUrl: location.origin + location.pathname + '?paid=0'
-        }).catch(() => showToast('결제창을 여는 중 문제가 발생했습니다.'));
-        return;
-      }
-      showToast('PG 결제 모듈 연동 전입니다. 주문번호 ' + order.orderNo);
-    }
-
-    coPayBtn.addEventListener('click', () => {
-      if (lastOrder) return showToast('이미 접수된 주문입니다: ' + lastOrder.orderNo);
-      const info = checkoutPayload();
-      if (!info) return;
-      const order = {
-        orderNo: makeOrderNo('MV'),
-        orderedAt: new Date().toISOString(),
-        brand: 'MERVEIL',
-        items: state.bag.map(i => ({ id: i.id, name: i.name, size: i.size, color: i.color || '', price: i.price, qty: i.qty })),
-        amount: cartAmount(),
-        shippingFee: 0,
-        name: info.name,
-        phone: info.phone,
-        address: info.address,
-        addressDetail: info.addressDetail,
-        memo: info.memo,
-        method: info.method,
-        methodLabel: info.methodLabel,
-        status: 'PG_PENDING',
-        pg: { provider: window.PG_CONFIG.provider, merchantId: window.PG_CONFIG.merchantId, ready: !!window.PG_CONFIG.ready }
-      };
-      saveOrder(order);
-      lastOrder = order;
-      if (window.PG_CONFIG.ready === true) { launchPG(order); return; }
-      coPayBtn.disabled = true;
-      coPayBtn.textContent = 'PG 연동 대기 중';
-      coResultEl.innerHTML =
-        '<div class="rs-eyebrow">ORDER RESERVED</div>' +
-        '<div class="rs-no">' + esc(order.orderNo) + '</div>' +
-        '<div class="rs-msg">현재 결제사(PG) 심사·가맹점 연동 대기 중입니다.<br />주문 내역이 임시 저장되었습니다.</div>' +
-        '<div class="rs-meta">' + esc(info.methodLabel) + ' · ' + fmt(order.amount) + ' · 배송비 무료</div>';
+      const orderNo = 'MV-' + Date.now().toString().slice(-8);
+      lastOrder = { orderNo, amount: cartAmount() };
+      coPayBtn.disabled = true; coPayBtn.textContent = 'PG 연동 대기 중';
+      coResultEl.innerHTML = '<div class="rs-eyebrow">ORDER RESERVED</div><div class="rs-no">' + orderNo + '</div><div class="rs-msg">현재 결제사(PG) 심사·가맹점 연동 대기 중입니다. 주문 내역이 임시 저장되었습니다.</div>';
       coResultEl.classList.add('show');
-      showToast('주문번호 ' + order.orderNo + ' 임시 저장');
-      coResultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
-    /* ===== PRODUCT DETAIL : 컬러 · 룩북/제품컷 갤러리 ===== */
+    /* Detail */
     const detailBg = document.getElementById('detailBg');
     const detailBody = document.getElementById('detailBody');
     const dtOptionEl = document.getElementById('dtOption');
     const dtPriceEl = document.getElementById('dtPrice');
-    const dtAddBtn = document.getElementById('dtAddBtn');
     const detailState = { id: null, color: null, view: 'look' };
-
     function openDetail(id, colorKey) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
@@ -1792,11 +1680,7 @@
       detailState.view = 'look';
       renderDetail();
       detailBg.classList.add('open');
-      detailBody.scrollTop = 0;
     }
-
-    function closeDetail() { detailBg.classList.remove('open'); }
-
     function renderDetail() {
       const p = PRODUCTS.find(x => x.id === detailState.id);
       if (!p) return;
@@ -1805,25 +1689,21 @@
       const lookSrc = col ? col.look : p.img;
       const prodSrc = col ? (col.product || col.look) : p.img;
       const view = detailState.view === 'product' ? 'product' : 'look';
-      const mainSrc = view === 'product' ? prodSrc : lookSrc;
       const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['FREE'];
       const curSize = state.selectedSizes[p.id] || sizes[0];
       detailBody.innerHTML = `
-        <div class="detail-gallery">
-          <img class="detail-main" src="${esc(mainSrc)}" alt="${esc(p.name)}${col ? ' ' + esc(col.name) : ''} ${view === 'product' ? '제품컷' : '룩북'} 이미지" />
-        </div>
+        <div class="detail-gallery"><img class="detail-main" src="${esc(view === 'product' ? prodSrc : lookSrc)}" alt="${esc(p.name)}" /></div>
         <div class="detail-thumbs">
-          <button class="detail-thumb ${view === 'look' ? 'active' : ''}" type="button" data-dtview="look"><img src="${esc(lookSrc)}" alt="" /><span>LOOKBOOK 룩북</span></button>
-          <button class="detail-thumb ${view === 'product' ? 'active' : ''}" type="button" data-dtview="product"><img src="${esc(prodSrc)}" alt="" /><span>PRODUCT 제품컷</span></button>
+          <button class="detail-thumb ${view === 'look' ? 'active' : ''}" type="button" data-dtview="look"><img src="${esc(lookSrc)}" alt="" /><span>LOOKBOOK</span></button>
+          <button class="detail-thumb ${view === 'product' ? 'active' : ''}" type="button" data-dtview="product"><img src="${esc(prodSrc)}" alt="" /><span>PRODUCT</span></button>
         </div>
         <div class="detail-block">
-          <div class="detail-cat">${esc(p.catLabel)}${p.badge ? ' · ' + esc(p.badge) : ''}</div>
+          <div class="detail-cat">${esc(p.catLabel)}</div>
           <h2 class="detail-name" id="dtName">${esc(p.name)}</h2>
           ${p.nameEn ? `<div class="detail-en">${esc(p.nameEn)}</div>` : ''}
           <div class="detail-price">${fmt(p.price)}</div>
           ${p.spec ? `<div class="detail-spec">${esc(p.spec)}</div>` : ''}
-          ${cols ? `<div class="detail-label">COLOR — ${esc(col.name)}</div>
-            <div class="detail-colors">${cols.map(c => `<button type="button" class="detail-color ${c.key === col.key ? 'active' : ''}" data-dtcolor="${esc(c.key)}"><i style="background:${esc(c.swatch)}"></i>${esc(c.name)}</button>`).join('')}</div>` : ''}
+          ${cols ? `<div class="detail-label">COLOR — ${esc(col.name)}</div><div class="detail-colors">${cols.map(c => `<button type="button" class="detail-color ${c.key === col.key ? 'active' : ''}" data-dtcolor="${esc(c.key)}"><i style="background:${esc(c.swatch)}"></i>${esc(c.name)}</button>`).join('')}</div>` : ''}
           <div class="detail-label">SIZE</div>
           <div class="detail-sizes">${sizes.map(s => `<button type="button" class="detail-size ${s === curSize ? 'selected' : ''}" data-dtsize="${esc(s)}">${esc(s)}</button>`).join('')}</div>
           ${p.desc ? `<p class="detail-desc">${esc(p.desc)}</p>` : ''}
@@ -1831,36 +1711,30 @@
       `;
       dtOptionEl.textContent = [curSize, col ? col.name : ''].filter(Boolean).join(' · ');
       dtPriceEl.textContent = fmt(p.price);
-      detailBody.scrollTop = 0;
     }
-
-    document.getElementById('detailCloseBtn').addEventListener('click', closeDetail);
-    detailBg.addEventListener('click', e => { if (e.target === detailBg) closeDetail(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && detailBg.classList.contains('open')) closeDetail(); });
-
+    document.getElementById('detailCloseBtn').addEventListener('click', () => detailBg.classList.remove('open'));
+    detailBg.addEventListener('click', e => { if (e.target === detailBg) detailBg.classList.remove('open'); });
     detailBody.addEventListener('click', e => {
-      const viewBtn = e.target.closest('[data-dtview]');
-      if (viewBtn) { detailState.view = viewBtn.dataset.dtview; renderDetail(); return; }
-      const colorBtn = e.target.closest('[data-dtcolor]');
-      if (colorBtn) { detailState.color = colorBtn.dataset.dtcolor; detailState.view = 'look'; renderDetail(); return; }
-      const sizeBtn = e.target.closest('[data-dtsize]');
-      if (sizeBtn) { state.selectedSizes[detailState.id] = sizeBtn.dataset.dtsize; renderDetail(); renderProducts(); }
+      const v = e.target.closest('[data-dtview]');
+      if (v) { detailState.view = v.dataset.dtview; renderDetail(); return; }
+      const c = e.target.closest('[data-dtcolor]');
+      if (c) { detailState.color = c.dataset.dtcolor; detailState.view = 'look'; renderDetail(); return; }
+      const s = e.target.closest('[data-dtsize]');
+      if (s) { state.selectedSizes[detailState.id] = s.dataset.dtsize; renderDetail(); }
     });
-
-    dtAddBtn.addEventListener('click', () => {
+    document.getElementById('dtAddBtn').addEventListener('click', () => {
       const p = PRODUCTS.find(x => x.id === detailState.id);
-      if (!p) return;
-      addToBag(p, state.selectedSizes[p.id] || p.sizes[0], detailState.color);
+      if (p) addToBag(p, state.selectedSizes[p.id] || p.sizes[0], detailState.color);
     });
-
     document.addEventListener('click', e => {
+      if (e.target.closest('.swatch-dot') || e.target.closest('.wish-float')) return;
       const trg = e.target.closest('[data-detail]');
       if (!trg) return;
       e.preventDefault();
       openDetail(trg.dataset.detail, trg.dataset.color || null);
     });
 
-    renderStyledStrip();
+    renderShowcase();
     renderProducts();
     renderBag();
     if (new URLSearchParams(location.search).get('admin') === '1') setTimeout(openAdmin, 200);
