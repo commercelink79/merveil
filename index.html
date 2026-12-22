@@ -1479,14 +1479,17 @@
     document.getElementById('filterBar').addEventListener('click', e => {
       const btn = e.target.closest('.filter-btn');
       if (!btn) return;
-      state.cat = btn.dataset.cat;
-      renderProducts();
+      applyCategory(btn.dataset.cat, true);
     });
 
-    document.querySelectorAll('[data-navcat]').forEach(a => a.addEventListener('click', () => {
-      state.cat = a.dataset.navcat;
-      renderProducts();
-      document.getElementById('mobileNavBg').classList.remove('open');
+    document.querySelectorAll('[data-navcat]').forEach(a => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (mobileNavBg.classList.contains('open')) closeMobileNav(); // 메뉴에서 고른 경우 메뉴 한 겹을 먼저 닫는다
+      applyCategory(a.dataset.navcat, true);
+      const id = (a.getAttribute('href') || '').slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if (target) target.scrollIntoView();
+      else if (!id) window.scrollTo(0, 0);
     }));
 
     grid.addEventListener('click', e => {
@@ -1509,11 +1512,19 @@
     /* Search */
     const searchBar = document.getElementById('searchBar');
     const searchInput = document.getElementById('searchInput');
+    function openSearch() {
+      searchBar.classList.add('open');
+      searchInput.focus();
+      navPushSheet('search');
+    }
+    function closeSearch() {
+      searchBar.classList.remove('open');
+      navReleaseSheet('search');
+    }
     document.getElementById('searchOpenBtn').addEventListener('click', () => {
-      searchBar.classList.toggle('open');
-      if (searchBar.classList.contains('open')) searchInput.focus();
+      if (searchBar.classList.contains('open')) closeSearch(); else openSearch();
     });
-    document.getElementById('searchCloseBtn').addEventListener('click', () => searchBar.classList.remove('open'));
+    document.getElementById('searchCloseBtn').addEventListener('click', closeSearch);
     document.getElementById('searchClearBtn').addEventListener('click', () => {
       searchInput.value = '';
       state.query = '';
@@ -1527,9 +1538,17 @@
 
     /* Mobile Nav & Footer Info */
     const mobileNavBg = document.getElementById('mobileNavBg');
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileNavBg.classList.add('open'));
-    document.getElementById('mobileNavClose').addEventListener('click', () => mobileNavBg.classList.remove('open'));
-    mobileNavBg.addEventListener('click', e => { if (e.target === mobileNavBg) mobileNavBg.classList.remove('open'); });
+    function openMobileNav() {
+      mobileNavBg.classList.add('open');
+      navPushSheet('mobileNav');
+    }
+    function closeMobileNav() {
+      mobileNavBg.classList.remove('open');
+      navReleaseSheet('mobileNav');
+    }
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileNav);
+    document.getElementById('mobileNavClose').addEventListener('click', closeMobileNav);
+    mobileNavBg.addEventListener('click', e => { if (e.target === mobileNavBg) closeMobileNav(); });
     document.getElementById('infoToggleBtn').addEventListener('click', () => document.getElementById('footInfoBox').classList.toggle('open'));
 
     /* Bag */
@@ -1541,9 +1560,17 @@
       if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
       renderBag();
     });
-    document.getElementById('openBagBtn').addEventListener('click', () => drawer.classList.add('open'));
-    document.getElementById('closeBagBtn').addEventListener('click', () => drawer.classList.remove('open'));
-    drawer.addEventListener('click', e => { if (e.target === drawer) drawer.classList.remove('open'); });
+    function openBag() {
+      drawer.classList.add('open');
+      navPushSheet('bag');
+    }
+    function closeBag() {
+      drawer.classList.remove('open');
+      navReleaseSheet('bag');
+    }
+    document.getElementById('openBagBtn').addEventListener('click', openBag);
+    document.getElementById('closeBagBtn').addEventListener('click', closeBag);
+    drawer.addEventListener('click', e => { if (e.target === drawer) closeBag(); });
 
     /* Admin */
     const adminBg = document.getElementById('adminBg');
@@ -1575,12 +1602,21 @@
         </div>
       `).join('');
     }
-    function openAdmin() { renderAdminList(); refreshAdminThumb(); adminBg.classList.add('open'); mobileNavBg.classList.remove('open'); }
+    function openAdmin() {
+      renderAdminList(); refreshAdminThumb();
+      if (mobileNavBg.classList.contains('open')) closeMobileNav(); // 모바일 메뉴 한 겹을 닫고 관리자 창을 연다
+      adminBg.classList.add('open');
+      navPushSheet('admin');
+    }
+    function closeAdmin() {
+      adminBg.classList.remove('open');
+      navReleaseSheet('admin');
+    }
     document.getElementById('adminOpenBtn').addEventListener('click', openAdmin);
     document.getElementById('adminHeaderBtn').addEventListener('click', openAdmin);
     document.getElementById('adminMobileBtn').addEventListener('click', openAdmin);
-    document.getElementById('adminCloseBtn').addEventListener('click', () => adminBg.classList.remove('open'));
-    adminBg.addEventListener('click', e => { if (e.target === adminBg) adminBg.classList.remove('open'); });
+    document.getElementById('adminCloseBtn').addEventListener('click', closeAdmin);
+    adminBg.addEventListener('click', e => { if (e.target === adminBg) closeAdmin(); });
     document.getElementById('admCat').addEventListener('change', refreshAdminThumb);
 
     document.getElementById('admPhoto').addEventListener('change', e => {
@@ -1624,7 +1660,7 @@
       customProducts = next; PRODUCTS = buildProducts();
       renderProducts(); renderAdminList();
       document.getElementById('adminForm').reset(); pendingPhoto = ''; refreshAdminThumb();
-      adminBg.classList.remove('open');
+      closeAdmin();
       showToast('등록 완료');
     });
 
@@ -1664,11 +1700,16 @@
       const total = cartAmount();
       coSummaryEl.innerHTML = state.bag.map(i => `<div class="co-row"><span>${esc(i.name)} · ${esc(i.size)} × ${i.qty}</span><span>${fmt(i.price * i.qty)}</span></div>`).join('') + `<div class="co-row total"><span>최종 결제 금액</span><span>${fmt(total)}</span></div>`;
       coTotalEl.textContent = fmt(total);
-      drawer.classList.remove('open'); checkoutBg.classList.add('open');
+      checkoutBg.classList.add('open'); // 장바구니는 그대로 두고 결제 창을 한 겹 위에 연다(뒤로 가기 → 결제만 닫힘 → 장바구니 유지)
+      navPushSheet('checkout');
+    }
+    function closeCheckout() {
+      checkoutBg.classList.remove('open');
+      navReleaseSheet('checkout');
     }
     document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
-    document.getElementById('coCloseBtn').addEventListener('click', () => checkoutBg.classList.remove('open'));
-    checkoutBg.addEventListener('click', e => { if (e.target === checkoutBg) checkoutBg.classList.remove('open'); });
+    document.getElementById('coCloseBtn').addEventListener('click', closeCheckout);
+    checkoutBg.addEventListener('click', e => { if (e.target === checkoutBg) closeCheckout(); });
     coPayBtn.addEventListener('click', () => {
       if (lastOrder) return;
       const name = document.getElementById('coName').value.trim();
@@ -1699,6 +1740,7 @@
       detailState.view = 'look';
       renderDetail();
       detailBg.classList.add('open');
+      navPushSheet('detail');
     }
     function renderDetail() {
       const p = PRODUCTS.find(x => x.id === detailState.id);
@@ -1731,8 +1773,12 @@
       dtOptionEl.textContent = [curSize, col ? col.name : ''].filter(Boolean).join(' · ');
       dtPriceEl.textContent = fmt(p.price);
     }
-    document.getElementById('detailCloseBtn').addEventListener('click', () => detailBg.classList.remove('open'));
-    detailBg.addEventListener('click', e => { if (e.target === detailBg) detailBg.classList.remove('open'); });
+    function closeDetail() {
+      detailBg.classList.remove('open');
+      navReleaseSheet('detail');
+    }
+    document.getElementById('detailCloseBtn').addEventListener('click', closeDetail);
+    detailBg.addEventListener('click', e => { if (e.target === detailBg) closeDetail(); });
     detailBody.addEventListener('click', e => {
       const v = e.target.closest('[data-dtview]');
       if (v) { detailState.view = v.dataset.dtview; renderDetail(); return; }
@@ -1751,6 +1797,143 @@
       if (!trg) return;
       e.preventDefault();
       openDetail(trg.dataset.detail, trg.dataset.color || null);
+    });
+
+    /* ============================================================
+       뒤로 가기 내비게이션 (History API)
+       - 모달·드로어·검색바·모바일 메뉴를 열면 히스토리 항목을 1개 쌓고(pushState),
+         뒤로 가기(popstate)에서는 가장 위에 열린 층 1개만 닫는다. 겹쳐 열린 층은
+         한 겹씩 차례로 닫힌다(장바구니 → 결제 → 뒤로: 결제만 닫히고 장바구니 유지).
+       - 카테고리 필터를 바꾸면 필터 항목을 쌓아 뒤로 가기로 직전 필터에 돌아간다.
+       - 열린 층도, 필터 기록도 없는 첫 화면에서는 가로채지 않는다
+         → 기본 뒤로 가기 동작으로 브라우저/WebView가 페이지를 바로 닫는다(종료 가드·토스트 없음).
+       - UI(닫기 버튼·배경 클릭)로 닫으면 history.back()으로 그 항목을 소비해
+         히스토리에 유령 항목을 남기지 않는다.
+       - History API가 막힌 환경(SecurityError 등)에서도 페이지 기능은 그대로 동작한다.
+       ============================================================ */
+    const NAV = {
+      ok: true,        // History API를 쓸 수 있음
+      stack: [],       // 현재 항목 위로 쌓아 둔 층 [{ kind: 'sheet', id } | { kind: 'filter', cat }]
+      queue: [],       // UI 닫기의 history.back() popstate가 도착하면 실행할 push 작업
+      pendingBack: 0,  // UI 닫기로 호출한 history.back()의 popstate를 기다리는 수
+      discarding: 0    // history.go()로 되돌린 이동의 popstate를 무시할 수
+    };
+    const NAV_INITIAL_CAT = state.cat;
+    let navApplyingPop = false; // popstate로 층을 닫는 중 (닫기 함수가 history.back()을 다시 부르지 않게)
+
+    function navLayerState(layer) {
+      if (layer.kind === 'filter') return { mvLayer: 'filter', cat: layer.cat };
+      return { mvLayer: 'sheet', id: layer.id };
+    }
+    function navSameLayer(a, b) {
+      if (!a || !b || a.kind !== b.kind) return false;
+      return a.kind === 'filter' ? a.cat === b.cat : a.id === b.id;
+    }
+    function navTop() { return NAV.stack.length ? NAV.stack[NAV.stack.length - 1] : null; }
+    function navFlushQueue() {
+      if (NAV.pendingBack > 0) return;
+      while (NAV.queue.length) {
+        const item = NAV.queue.shift();
+        if (item && item.run) { try { item.run(); } catch (_) { NAV.ok = false; break; } }
+      }
+    }
+    function navEnqueuePush(layer) {
+      if (!NAV.ok || navApplyingPop) return;
+      const run = () => {
+        if (!NAV.ok) return;
+        try {
+          history.pushState(navLayerState(layer), '');
+          NAV.stack.push(layer);
+        } catch (_) { NAV.ok = false; }
+      };
+      if (NAV.pendingBack > 0) NAV.queue.push({ layer: layer, run: run });
+      else run();
+    }
+    function navPushSheet(id) {
+      if (!NAV.ok) return;
+      const top = navTop();
+      if (top && navSameLayer(top, { kind: 'sheet', id: id })) return; // 이미 최상단이 같은 층이면 중복 push 금지
+      navEnqueuePush({ kind: 'sheet', id: id });
+    }
+    function navPushFilter(cat) {
+      if (!NAV.ok) return;
+      const top = navTop();
+      if (top && navSameLayer(top, { kind: 'filter', cat: cat })) return;
+      navEnqueuePush({ kind: 'filter', cat: cat });
+    }
+    function navReleaseSheet(id) {
+      if (!NAV.ok || navApplyingPop) return;
+      // 아직 실행되지 않은 같은 층의 push는 취소한다.
+      NAV.queue = NAV.queue.filter(q => !(q.layer && q.layer.kind === 'sheet' && q.layer.id === id));
+      const top = navTop();
+      if (!(top && top.kind === 'sheet' && top.id === id)) return;
+      NAV.stack.pop();
+      NAV.pendingBack++;
+      try {
+        history.back();
+      } catch (_) {
+        NAV.ok = false;
+        NAV.pendingBack = Math.max(0, NAV.pendingBack - 1);
+        navFlushQueue();
+      }
+    }
+    function navCloseSheetForBack(id) {
+      switch (id) {
+        case 'detail': detailBg.classList.remove('open'); break;
+        case 'bag': drawer.classList.remove('open'); break;
+        case 'checkout': checkoutBg.classList.remove('open'); break;
+        case 'admin': adminBg.classList.remove('open'); break;
+        case 'search': searchBar.classList.remove('open'); break;
+        case 'mobileNav': mobileNavBg.classList.remove('open'); break;
+      }
+    }
+    function applyCategory(cat, record) {
+      if (!cat) return;
+      if (record && state.cat === cat) return; // 같은 필터를 다시 누르면 기록하지 않는다
+      state.cat = cat;
+      renderProducts();
+      if (record) navPushFilter(cat);
+    }
+    function navHandleBack(landed) {
+      const top = navTop();
+      if (!top) return; // 돌아갈 층이 없으면 기본 뒤로 가기(페이지/앱 종료)에 맡긴다
+      navApplyingPop = true;
+      try {
+        if (top.kind === 'sheet') {
+          NAV.stack.pop();
+          navCloseSheetForBack(top.id);
+        } else if (top.kind === 'filter') {
+          NAV.stack.pop();
+          let cat = NAV_INITIAL_CAT;
+          if (landed && landed.mvLayer === 'filter' && typeof landed.cat === 'string') cat = landed.cat;
+          else {
+            const nextTop = navTop();
+            if (nextTop && nextTop.kind === 'filter') cat = nextTop.cat;
+          }
+          state.cat = cat;
+          renderProducts();
+        }
+      } finally {
+        navApplyingPop = false;
+      }
+    }
+    window.addEventListener('popstate', (ev) => {
+      if (NAV.discarding > 0) { NAV.discarding--; navFlushQueue(); return; }
+      if (NAV.pendingBack > 0) { NAV.pendingBack--; navFlushQueue(); return; }
+      navHandleBack(ev.state);
+    });
+
+    /* 같은 문서 안 해시 링크(#about, #lookbook 등)는 기본 동작이 히스토리 항목을 만들어
+       뒤로 가기 기록을 어지럽히므로, 스크롤만 직접 처리한다. */
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.hasAttribute('data-navcat')) return;
+      e.preventDefault();
+      if (mobileNavBg.classList.contains('open')) closeMobileNav();
+      const href = a.getAttribute('href') || '';
+      if (href.length <= 1) { window.scrollTo(0, 0); return; }
+      const target = document.getElementById(href.slice(1));
+      if (target) target.scrollIntoView();
     });
 
     renderShowcase();
