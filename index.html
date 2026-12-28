@@ -684,6 +684,43 @@
     }
     .detail-size.selected { background: var(--ink); color: #ffffff; border-color: var(--ink); }
 
+    /* ===== LOOKBOOK 배지 · 예시 화보 카드/상세 분리 ===== */
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 2px 7px 1px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(17, 17, 17, 0.55);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', 'Pretendard', serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      pointer-events: none;
+      backdrop-filter: blur(2px);
+    }
+    .card.is-example .card-price { display: none; }
+    .lookbook-foot { display: none; }
+    #detailBg.is-example .lookbook-foot { display: block; }
+    #detailBg.is-example #dtOptionRow,
+    #detailBg.is-example #dtAddBtn { display: none; }
+    .lookbook-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cormorant Garamond', 'Pretendard', serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--ink);
+      padding: 2px 0 10px;
+    }
+    .lookbook-note::before { content: ''; width: 18px; height: 1px; background: var(--ink); }
+
     /* Form Fields (Admin & Checkout) */
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
@@ -1028,9 +1065,13 @@
         <button class="close-btn" id="detailCloseBtn" type="button">닫기</button>
       </div>
       <div class="sheet-body" id="detailBody" style="padding:0;"></div>
-      <div class="sheet-foot">
-        <div class="total-row"><span id="dtOption">FREE</span><span id="dtPrice">99,000원</span></div>
+      <div class="sheet-foot" id="detailFoot">
+        <div class="total-row" id="dtOptionRow"><span id="dtOption">FREE</span><span id="dtPrice">99,000원</span></div>
         <button class="btn-ink" id="dtAddBtn" type="button">장바구니 담기</button>
+        <div class="lookbook-foot" id="dtLookbookFoot">
+          <div class="lookbook-note">LOOKBOOK · 연출 화보</div>
+          <button class="btn-ink" id="dtShopBtn" type="button">실물 상품 보러 가기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1452,16 +1493,18 @@
         const cols = productColors(p);
         const curColor = cols ? (cols.find(c => c.key === state.selectedColors[p.id]) || cols[0]) : null;
         const cardImg = curColor ? curColor.look : p.img;
+        const isEx = !!p.isExample;
         return `
-          <article class="card" data-detail="${esc(p.id)}"${curColor ? ` data-color="${esc(curColor.key)}"` : ''}>
+          <article class="card${isEx ? ' is-example' : ''}" data-detail="${esc(p.id)}"${curColor ? ` data-color="${esc(curColor.key)}"` : ''}>
             <div class="card-img">
               <img src="${esc(cardImg)}" alt="${esc(p.name)}" />
-              <button type="button" class="wish-float ${wished ? 'saved' : ''}" data-wish="${esc(p.id)}" aria-label="관심 상품">${wished ? '♥' : '♡'}</button>
+              ${isEx ? '<span class="card-badge">LOOKBOOK</span>' : ''}
+              <button type="button" class="wish-float ${wished ? 'saved' : ''}" data-wish="${esc(p.id)}" aria-label="${isEx ? '관심 화보' : '관심 상품'}">${wished ? '♥' : '♡'}</button>
             </div>
             <div class="card-meta">
               <div class="card-title-row">
                 <h3 class="card-title">${esc(p.name)}</h3>
-                <span class="card-price">${fmt(p.price)}</span>
+                ${isEx ? '' : `<span class="card-price">${fmt(p.price)}</span>`}
               </div>
               ${cols && cols.length > 1 ? `<div class="card-swatches">${cols.map(c => `<button type="button" class="swatch-dot ${c.key === curColor.key ? 'selected' : ''}" data-color="${esc(c.key)}" data-id="${esc(p.id)}" style="background:${esc(c.swatch)}" title="${esc(c.name)}" aria-label="${esc(c.name)}"></button>`).join('')}</div>` : ''}
             </div>
@@ -1471,6 +1514,7 @@
     }
 
     function addToBag(p, size, colorKey) {
+      if (!p || p.isExample) return; /* 예시 화보는 판매 상품이 아니므로 장바구니에 담지 않는다 */
       const cols = productColors(p);
       const col = cols ? (cols.find(c => c.key === colorKey) || cols[0]) : null;
       const colorName = col ? col.name : '';
@@ -1785,21 +1829,23 @@
       const view = detailState.view === 'product' ? 'product' : 'look';
       const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['FREE'];
       const curSize = state.selectedSizes[p.id] || sizes[0];
+      const isEx = !!p.isExample;
+      detailBg.classList.toggle('is-example', isEx);
       detailBody.innerHTML = `
-        <div class="detail-gallery"><img class="detail-main" src="${esc(view === 'product' ? prodSrc : lookSrc)}" alt="${esc(p.name)}" /></div>
-        <div class="detail-thumbs">
+        <div class="detail-gallery"><img class="detail-main" src="${esc(!isEx && view === 'product' ? prodSrc : lookSrc)}" alt="${esc(p.name)}${isEx ? ' 연출 화보' : ''}" /></div>
+        ${isEx ? '' : `<div class="detail-thumbs">
           <button class="detail-thumb ${view === 'look' ? 'active' : ''}" type="button" data-dtview="look"><img src="${esc(lookSrc)}" alt="" /><span>LOOKBOOK</span></button>
           <button class="detail-thumb ${view === 'product' ? 'active' : ''}" type="button" data-dtview="product"><img src="${esc(prodSrc)}" alt="" /><span>PRODUCT</span></button>
-        </div>
+        </div>`}
         <div class="detail-block">
-          <div class="detail-cat">${esc(p.catLabel)}</div>
+          <div class="detail-cat">${esc(p.catLabel)}${isEx ? ' · LOOKBOOK' : ''}</div>
           <h2 class="detail-name" id="dtName">${esc(p.name)}</h2>
           ${p.nameEn ? `<div class="detail-en">${esc(p.nameEn)}</div>` : ''}
-          <div class="detail-price">${fmt(p.price)}</div>
+          ${isEx ? '' : `<div class="detail-price">${fmt(p.price)}</div>`}
           ${p.spec ? `<div class="detail-spec">${esc(p.spec)}</div>` : ''}
           ${cols ? `<div class="detail-label">COLOR — ${esc(col.name)}</div><div class="detail-colors">${cols.map(c => `<button type="button" class="detail-color ${c.key === col.key ? 'active' : ''}" data-dtcolor="${esc(c.key)}"><i style="background:${esc(c.swatch)}"></i>${esc(c.name)}</button>`).join('')}</div>` : ''}
-          <div class="detail-label">SIZE</div>
-          <div class="detail-sizes">${sizes.map(s => `<button type="button" class="detail-size ${s === curSize ? 'selected' : ''}" data-dtsize="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+          ${isEx ? '' : `<div class="detail-label">SIZE</div>
+          <div class="detail-sizes">${sizes.map(s => `<button type="button" class="detail-size ${s === curSize ? 'selected' : ''}" data-dtsize="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
           ${p.desc ? `<p class="detail-desc">${esc(p.desc)}</p>` : ''}
         </div>
       `;
@@ -1822,7 +1868,14 @@
     });
     document.getElementById('dtAddBtn').addEventListener('click', () => {
       const p = PRODUCTS.find(x => x.id === detailState.id);
-      if (p) addToBag(p, state.selectedSizes[p.id] || p.sizes[0], detailState.color);
+      if (p && !p.isExample) addToBag(p, state.selectedSizes[p.id] || p.sizes[0], detailState.color);
+    });
+    /* 예시 화보 상세의 '실물 상품 보러 가기' — 상세를 닫고 SHOP 필터로 이동(뒤로 가기 스택 유지) */
+    document.getElementById('dtShopBtn').addEventListener('click', () => {
+      closeDetail();
+      applyCategory(SHOP_CAT, true);
+      const target = document.getElementById('collection');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     document.addEventListener('click', e => {
       if (e.target.closest('.swatch-dot') || e.target.closest('.wish-float')) return;
